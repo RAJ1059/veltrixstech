@@ -1,7 +1,7 @@
 "use client";
 
 import React, { useState } from "react";
-import { motion, useReducedMotion } from "framer-motion";
+import { motion, useReducedMotion } from "motion/react";
 import { BarChart2, SlidersHorizontal } from "lucide-react";
 import { IMPACT_METRICS } from "@/data/site-data";
 import { Reveal } from "./MotionPrimitives";

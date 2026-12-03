@@ -1,9 +1,13 @@
 "use client";
 
 import React, { useState } from "react";
+import dynamic from "next/dynamic";
 import { SERVICES } from "@/data/site-data";
+import { Preloader } from "./Preloader";
+import { PageEffects } from "./PageEffects";
 import { Navbar } from "./Navbar";
 import { Hero } from "./Hero";
+import { AscentSection } from "./AscentSection";
 import { TrustMarquee } from "./TrustMarquee";
 import { AboutSection } from "./AboutSection";
 import { ServicesSection } from "./ServicesSection";
@@ -17,6 +21,9 @@ import { ContactCtaSection } from "./ContactCtaSection";
 import { Footer } from "./Footer";
 import { WhatsAppChatbot } from "./WhatsAppChatbot";
 
+// GSAP + Lenis load after first paint, off the critical path.
+const AnimationSystem = dynamic(() => import("./AnimationSystem"), { ssr: false });
+
 export function HomeExperience() {
   const [selectedService, setSelectedService] = useState<string>(
     SERVICES[0].title
@@ -24,9 +31,13 @@ export function HomeExperience() {
 
   return (
     <>
+      <Preloader />
+      <PageEffects />
+      <AnimationSystem />
       <Navbar />
       <main id="main-content" tabIndex={-1} className="flex-1 outline-none">
         <Hero />
+        <AscentSection />
         <TrustMarquee />
         <AboutSection />
         <ServicesSection onSelectService={setSelectedService} />

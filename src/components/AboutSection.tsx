@@ -55,7 +55,7 @@ export function AboutSection() {
             <Reveal>
               <span className="inline-flex items-center gap-2 rounded-full border border-[#0A0D14]/12 bg-white px-3.5 py-1.5 font-mono text-xs font-medium uppercase tracking-[0.16em] text-[#2563EB] shadow-xs">
                 <Compass className="h-3.5 w-3.5" aria-hidden="true" />
-                About VeltrixTech
+                About VeltrixsTech
               </span>
 
               <h2
@@ -66,7 +66,7 @@ export function AboutSection() {
               </h2>
 
               <p className="mt-6 text-base leading-relaxed text-slate-600 sm:text-lg">
-                VeltrixTech combines strategy, creativity, technology, and data to
+                VeltrixsTech combines strategy, creativity, technology, and data to
                 help businesses build stronger brands, reach the right audience,
                 and accelerate digital growth.
               </p>
@@ -120,7 +120,7 @@ export function AboutSection() {
                 <div className="relative aspect-[4/3] w-full overflow-hidden rounded-2xl bg-[#0E121B]">
                   <Image
                     src="/images/about-visual.jpg"
-                    alt="Sculptural glass and obsidian geometric monolith representing VeltrixTech's precision creative and technical momentum"
+                    alt="Sculptural glass and obsidian geometric monolith representing VeltrixsTech's precision creative and technical momentum"
                     fill
                     sizes="(max-width: 1024px) 100vw, 50vw"
                     className="object-cover"

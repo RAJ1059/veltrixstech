@@ -1,7 +1,7 @@
 "use client";
 
 import React, { useState } from "react";
-import { motion, useReducedMotion } from "framer-motion";
+import { motion, useReducedMotion } from "motion/react";
 import { ArrowRight, CheckCircle2 } from "lucide-react";
 import { PROCESS_STEPS } from "@/data/site-data";
 import { Reveal } from "./MotionPrimitives";
@@ -53,7 +53,7 @@ export function ProcessSection() {
 
           <div
             role="tablist"
-            aria-label="VeltrixTech 4-step growth process"
+            aria-label="VeltrixsTech 4-step growth process"
             className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4"
           >
             {PROCESS_STEPS.map((item, idx) => {

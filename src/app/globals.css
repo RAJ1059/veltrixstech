@@ -15,9 +15,21 @@
 }
 
 @media (prefers-reduced-motion: no-preference) {
-  html {
+  html:not(.lenis) {
     scroll-behavior: smooth;
   }
+}
+
+/* Lenis recommended base rules */
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+.lenis.lenis-stopped {
+  overflow: hidden;
 }
 
 html {
@@ -194,4 +206,252 @@ dialog.v8-mobile-drawer::backdrop {
   .whatsapp-glow-ring {
     animation: v8-whatsapp-glow 2.6s ease-in-out infinite;
   }
+}
+
+/* Animated gradient text pan */
+@keyframes v8-gradient-pan {
+  0% { background-position: 0% 50%; }
+  100% { background-position: 200% 50%; }
+}
+
+/* Expanding ring for SVG data point */
+@keyframes v8-ping-svg {
+  0% { transform: scale(1); opacity: 0.9; }
+  100% { transform: scale(4); opacity: 0; }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .animate-gradient-pan {
+    animation: v8-gradient-pan 6s linear infinite;
+  }
+  .animate-ping-svg {
+    transform-box: fill-box;
+    transform-origin: center;
+    animation: v8-ping-svg 2s ease-out infinite;
+  }
+}
+
+/* Animated border beam used on highlight cards */
+@keyframes v8-shimmer {
+  0% { transform: translateX(-120%); }
+  100% { transform: translateX(120%); }
+}
+
+/* ---------- Premium preloader (CSS-only, self-dismissing) ---------- */
+.v8-preloader {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  display: grid;
+  place-items: center;
+  background: #07090E;
+  pointer-events: none;
+  animation: v8-preloader-out 0.7s cubic-bezier(0.76, 0, 0.24, 1) 1.15s forwards;
+}
+.v8-preloader-inner {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1.25rem;
+  animation: v8-preloader-in 0.7s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+.v8-preloader-bar {
+  display: block;
+  width: 9rem;
+  height: 2px;
+  border-radius: 9999px;
+  background: linear-gradient(90deg, #38BDF8, #3B82F6, #B6FF33);
+  transform-origin: left;
+  animation: v8-preloader-bar 1.05s cubic-bezier(0.65, 0, 0.35, 1) both;
+}
+@keyframes v8-preloader-in {
+  from { opacity: 0; transform: translateY(14px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@keyframes v8-preloader-bar {
+  from { transform: scaleX(0); }
+  to { transform: scaleX(1); }
+}
+@keyframes v8-preloader-out {
+  to { transform: translateY(-100%); visibility: hidden; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .v8-preloader { animation: v8-preloader-fade 0.3s ease 0.2s forwards; }
+  .v8-preloader-inner, .v8-preloader-bar { animation: none; }
+}
+@keyframes v8-preloader-fade {
+  to { opacity: 0; visibility: hidden; }
+}
+
+/* ---------- Form feedback + input focus ---------- */
+@keyframes v8-pop-in {
+  from { opacity: 0; transform: translateY(-6px) scale(0.98); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .v8-pop-in { animation: v8-pop-in 0.35s cubic-bezier(0.22, 1, 0.36, 1) both; }
+}
+.v8-input {
+  transition: border-color 0.25s ease, background-color 0.25s ease, box-shadow 0.25s ease;
+}
+.v8-input:focus {
+  box-shadow: 0 0 0 4px rgba(59, 130, 246, 0.18);
+}
+
+/* ---------- Animated card borders (services, via TiltCard) ---------- */
+@property --v8-angle {
+  syntax: "<angle>";
+  inherits: false;
+  initial-value: 0deg;
+}
+@keyframes v8-spin-angle {
+  to { --v8-angle: 360deg; }
+}
+.v8-border-beam::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  padding: 1px;
+  background: conic-gradient(from var(--v8-angle), transparent 0 70%, #B6FF33 85%, #38BDF8 95%, transparent 100%);
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  opacity: 0;
+  transition: opacity 0.4s ease;
+  pointer-events: none;
+}
+.v8-border-beam:hover::before,
+.v8-border-beam:focus-within::before {
+  opacity: 1;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .v8-border-beam::before { animation: v8-spin-angle 3.5s linear infinite; }
+}
+
+/* ---------- Footer link + social micro-interactions ---------- */
+footer a {
+  transition: color 0.2s ease, transform 0.25s ease;
+}
+footer ul a:hover {
+  transform: translateX(3px);
+}
+footer a[aria-label]:not([aria-label*="home"]):hover {
+  transform: translateY(-3px);
+}
+
+/* ---------- Mobile drawer: slide + staggered links (native dialog) ---------- */
+@media (prefers-reduced-motion: no-preference) {
+  dialog.v8-mobile-drawer {
+    transform: translateX(100%);
+    transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1),
+      overlay 0.45s allow-discrete, display 0.45s allow-discrete;
+  }
+  dialog.v8-mobile-drawer[open] {
+    transform: translateX(0);
+  }
+  @starting-style {
+    dialog.v8-mobile-drawer[open] {
+      transform: translateX(100%);
+    }
+  }
+  dialog.v8-mobile-drawer::backdrop {
+    opacity: 0;
+    transition: opacity 0.45s ease, overlay 0.45s allow-discrete, display 0.45s allow-discrete;
+  }
+  dialog.v8-mobile-drawer[open]::backdrop {
+    opacity: 1;
+  }
+  @starting-style {
+    dialog.v8-mobile-drawer[open]::backdrop {
+      opacity: 0;
+    }
+  }
+  dialog.v8-mobile-drawer[open] nav li {
+    animation: v8-pop-in 0.5s cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+  dialog.v8-mobile-drawer[open] nav li:nth-child(1) { animation-delay: 0.12s; }
+  dialog.v8-mobile-drawer[open] nav li:nth-child(2) { animation-delay: 0.17s; }
+  dialog.v8-mobile-drawer[open] nav li:nth-child(3) { animation-delay: 0.22s; }
+  dialog.v8-mobile-drawer[open] nav li:nth-child(4) { animation-delay: 0.27s; }
+  dialog.v8-mobile-drawer[open] nav li:nth-child(5) { animation-delay: 0.32s; }
+  dialog.v8-mobile-drawer[open] nav li:nth-child(n + 6) { animation-delay: 0.37s; }
+}
+
+/* ================= Services: cursor-spotlight cards ================= */
+.v8-spot::before,
+.v8-spot::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.4s ease;
+}
+.v8-spot::before {
+  background: radial-gradient(420px circle at var(--mx, 50%) var(--my, 50%), rgba(96, 165, 250, 0.14), rgba(182, 255, 51, 0.05) 40%, transparent 65%);
+}
+.v8-spot::after {
+  padding: 1px;
+  background: radial-gradient(280px circle at var(--mx, 50%) var(--my, 50%), rgba(182, 255, 51, 0.95), rgba(56, 189, 248, 0.5) 40%, transparent 70%);
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+}
+/* every card's border reacts while the grid is hovered; the hovered one fully */
+.v8-spot-grid:hover .v8-spot::after { opacity: 0.55; }
+.v8-spot-grid .v8-spot:hover::after,
+.v8-spot-grid .v8-spot:hover::before { opacity: 1; }
+
+/* ================= Service visual keyframes ================= */
+@keyframes sv-draw { 0% { stroke-dashoffset: 1; } 55%, 100% { stroke-dashoffset: 0; } }
+@keyframes sv-fade { 0%, 25% { opacity: 0; } 60%, 100% { opacity: 1; } }
+@keyframes sv-pulse { 0% { transform: scale(0.8); opacity: 0.8; } 100% { transform: scale(1.5); opacity: 0; } }
+@keyframes sv-grow { 0%, 10% { transform: scaleY(0); } 40%, 100% { transform: scaleY(1); } }
+@keyframes sv-rise {
+  0% { transform: translateY(0) scale(0.6); opacity: 0; }
+  15% { opacity: 1; }
+  100% { transform: translateY(-190px) scale(1.1); opacity: 0; }
+}
+@keyframes sv-spin { to { transform: rotate(360deg); } }
+@keyframes sv-ping { 0% { transform: scale(1); opacity: 0.9; } 100% { transform: scale(4); opacity: 0; } }
+@keyframes sv-build {
+  0%, 8% { opacity: 0; transform: translateY(10px) scale(0.96); }
+  22%, 88% { opacity: 1; transform: translateY(0) scale(1); }
+  100% { opacity: 0; transform: translateY(0) scale(1); }
+}
+@keyframes sv-cursor {
+  0% { transform: translate(20px, 20px); }
+  25% { transform: translate(60px, 56px); }
+  50% { transform: translate(110px, 44px); }
+  75% { transform: translate(70px, 78px); }
+  100% { transform: translate(20px, 20px); }
+}
+@keyframes sv-morph {
+  0%, 100% { border-radius: 60% 40% 30% 70% / 60% 30% 70% 40%; transform: rotate(0deg) scale(1); }
+  50% { border-radius: 30% 60% 70% 40% / 50% 60% 30% 60%; transform: rotate(180deg) scale(1.12); }
+}
+@keyframes sv-write { 0% { width: 0; } 35%, 85% { width: var(--w); } 100% { width: 0; } }
+@keyframes sv-caret { 50% { opacity: 0; } }
+@keyframes sv-node { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.35); } }
+
+@media (prefers-reduced-motion: no-preference) {
+  .sv-draw { stroke-dasharray: 1; animation: sv-draw 4s ease-in-out infinite; }
+  .sv-fade { animation: sv-fade 4s ease-in-out infinite; }
+  .sv-pulse { transform-box: fill-box; transform-origin: center; animation: sv-pulse 2s ease-out infinite; }
+  .sv-grow { transform-box: view-box; animation: sv-grow 3.2s ease-in-out infinite; }
+  .sv-rise { animation: sv-rise 4.2s ease-in infinite; }
+  .sv-spin { animation: sv-spin 3.4s linear infinite; }
+  .sv-ping { animation: sv-ping 2.4s ease-out infinite; }
+  .sv-build { animation: sv-build 6s ease-in-out infinite both; }
+  .sv-cursor { animation: sv-cursor 6s ease-in-out infinite; }
+  .sv-morph { animation: sv-morph 9s ease-in-out infinite; }
+  .sv-write { animation: sv-write 6.5s ease-in-out infinite; }
+  .sv-caret { animation: sv-caret 0.9s steps(1) infinite; }
+  .sv-node { animation: sv-node 2.4s ease-in-out infinite; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .sv-draw { stroke-dasharray: none; }
+  .sv-write { width: var(--w); }
 }

@@ -428,7 +428,7 @@ export const TESTIMONIALS: TestimonialItem[] = [
   {
     id: "t-01",
     quote:
-      "\"[Client feedback placeholder — VeltrixTech aligned our brand narrative, web architecture, and acquisition strategy into a single system that gave our leadership team complete clarity.]\"",
+      "\"[Client feedback placeholder — VeltrixsTech aligned our brand narrative, web architecture, and acquisition strategy into a single system that gave our leadership team complete clarity.]\"",
     clientName: "[Client Name Placeholder 01]",
     role: "VP of Growth",
     companyName: "[Company Name Placeholder]",
@@ -448,7 +448,7 @@ export const TESTIMONIALS: TestimonialItem[] = [
   {
     id: "t-03",
     quote:
-      "\"[Client feedback placeholder — Replacing disconnected vendors with VeltrixTech transformed how quickly we ship experiments, refine messaging, and scale winning channels.]\"",
+      "\"[Client feedback placeholder — Replacing disconnected vendors with VeltrixsTech transformed how quickly we ship experiments, refine messaging, and scale winning channels.]\"",
     clientName: "[Client Name Placeholder 03]",
     role: "Founder & CEO",
     companyName: "[Company Name Placeholder]",
@@ -480,7 +480,7 @@ export const INSIGHTS: InsightArticle[] = [
     imageAlt: "Minimalist geometric glass layers refracting electric blue light on a clean dark studio surface",
     fullBody: [
       "Most organizations separate brand creativity from performance execution. Creative teams ship campaign visuals without conversion telemetry, while media buyers iterate variations stripped of brand equity.",
-      "At VeltrixTech, we design modular brand systems built specifically to perform across rapid creative testing cycles—preserving distinctive identity while optimizing hook velocity, clarity, and landing-page continuity.",
+      "At VeltrixsTech, we design modular brand systems built specifically to perform across rapid creative testing cycles—preserving distinctive identity while optimizing hook velocity, clarity, and landing-page continuity.",
       "When positioning, creative craft, and funnel engineering operate as a single connected system, every impression reinforces long-term authority while driving immediate measurable action.",
     ],
   },

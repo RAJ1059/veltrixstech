@@ -37,11 +37,11 @@ export function Footer({ onSelectService }: FooterProps) {
         <div className="grid grid-cols-1 gap-12 lg:grid-cols-12">
           {/* Brand Summary Column */}
           <div className="lg:col-span-4">
-            <a href="#home" aria-label="VeltrixTech home" className="inline-flex">
+            <a href="#home" aria-label="VeltrixsTech home" className="inline-flex">
               <BrandLogo variant="dark" size="md" />
             </a>
             <p className="mt-5 max-w-sm text-sm leading-relaxed text-slate-400">
-              VeltrixTech — Engineering Innovation. Empowering Tomorrow. A
+              VeltrixsTech — Engineering Innovation. Empowering Tomorrow. A
               next-generation digital marketing and technology studio uniting
               brand craft, modern web engineering, performance media, and AI
               workflows.
@@ -53,7 +53,7 @@ export function Footer({ onSelectService }: FooterProps) {
                 href="https://www.linkedin.com"
                 target="_blank"
                 rel="noopener noreferrer"
-                aria-label="VeltrixTech on LinkedIn"
+                aria-label="VeltrixsTech on LinkedIn"
                 className="inline-flex min-h-10 min-w-10 items-center justify-center rounded-xl border border-white/12 bg-white/[0.04] text-slate-300 transition-colors hover:border-[#B6FF33]/50 hover:text-[#B6FF33]"
               >
                 <svg
@@ -70,7 +70,7 @@ export function Footer({ onSelectService }: FooterProps) {
                 href="https://x.com"
                 target="_blank"
                 rel="noopener noreferrer"
-                aria-label="VeltrixTech on X"
+                aria-label="VeltrixsTech on X"
                 className="inline-flex min-h-10 min-w-10 items-center justify-center rounded-xl border border-white/12 bg-white/[0.04] text-slate-300 transition-colors hover:border-[#B6FF33]/50 hover:text-[#B6FF33]"
               >
                 <span className="font-mono text-xs font-bold" aria-hidden="true">
@@ -79,7 +79,7 @@ export function Footer({ onSelectService }: FooterProps) {
               </a>
               <a
                 href="#home"
-                aria-label="VeltrixTech global web portal"
+                aria-label="VeltrixsTech global web portal"
                 className="inline-flex min-h-10 min-w-10 items-center justify-center rounded-xl border border-white/12 bg-white/[0.04] text-slate-300 transition-colors hover:border-[#B6FF33]/50 hover:text-[#B6FF33]"
               >
                 <Globe className="h-4 w-4" aria-hidden="true" />
@@ -134,11 +134,11 @@ export function Footer({ onSelectService }: FooterProps) {
             <ul className="mt-4 space-y-3 text-sm">
               <li>
                 <a
-                  href="mailto:hello@veltrixtech.com"
+                  href="mailto:veltrixstech6@gmail.com"
                   className="inline-flex items-center gap-2.5 text-slate-300 transition-colors hover:text-white"
                 >
                   <Mail className="h-4 w-4 text-[#38BDF8]" aria-hidden="true" />
-                  <span>hello@veltrixtech.com</span>
+                  <span>veltrixstech6@gmail.com</span>
                 </a>
               </li>
               <li>
@@ -164,7 +164,7 @@ export function Footer({ onSelectService }: FooterProps) {
 
         {/* Bottom Legal Bar */}
         <div className="mt-14 flex flex-col items-start justify-between gap-4 border-t border-white/10 pt-8 text-xs text-slate-500 sm:flex-row sm:items-center">
-          <p>© 2026 VeltrixTech. All rights reserved.</p>
+          <p>© 2026 VeltrixsTech. All rights reserved.</p>
           <div className="flex flex-wrap items-center gap-5">
             <button
               type="button"
@@ -219,7 +219,7 @@ export function Footer({ onSelectService }: FooterProps) {
               {legalModal === "privacy" ? (
                 <>
                   <p>
-                    This Privacy Policy placeholder outlines how VeltrixTech handles
+                    This Privacy Policy placeholder outlines how VeltrixsTech handles
                     contact inquiry details submitted through this website.
                   </p>
                   <p>
@@ -233,7 +233,7 @@ export function Footer({ onSelectService }: FooterProps) {
                 <>
                   <p>
                     These Terms &amp; Conditions serve as a clean structural
-                    placeholder for VeltrixTech&apos;s digital marketing and web
+                    placeholder for VeltrixsTech&apos;s digital marketing and web
                     engagement terms.
                   </p>
                   <p>

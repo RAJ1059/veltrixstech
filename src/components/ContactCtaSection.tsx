@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useId, useRef, useState } from "react";
+import { useRouter } from "next/navigation";
 import {
   AlertCircle,
   ArrowUpRight,
@@ -11,6 +12,7 @@ import {
   Send,
 } from "lucide-react";
 import { SERVICES } from "@/data/site-data";
+import { FORM_ENDPOINT, SUBMISSION_KEY } from "@/lib/form";
 import { MagneticButton } from "./MagneticButton";
 import { Reveal } from "./MotionPrimitives";
 
@@ -77,6 +79,7 @@ export function ContactCtaSection({
   onServiceChange,
 }: ContactCtaSectionProps) {
   const baseId = useId();
+  const router = useRouter();
   const nameInputRef = useRef<HTMLInputElement | null>(null);
   const formRef = useRef<HTMLFormElement | null>(null);
 
@@ -91,6 +94,8 @@ export function ContactCtaSection({
   const [errors, setErrors] = useState<Partial<Record<FieldKey, string>>>({});
   const [submitted, setSubmitted] = useState(false);
   const [statusMessage, setStatusMessage] = useState("");
+  const [sending, setSending] = useState(false);
+  const [submitError, setSubmitError] = useState("");
 
   const fullValues: FormValues = { ...values, service: selectedService };
 
@@ -121,7 +126,7 @@ export function ContactCtaSection({
     setErrors((prev) => ({ ...prev, [key]: err }));
   };
 
-  const handleSubmit = (e: React.FormEvent<HTMLFormElement>) => {
+  const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
 
     const fieldOrder: FieldKey[] = [
@@ -157,10 +162,64 @@ export function ContactCtaSection({
       return;
     }
 
-    setSubmitted(true);
-    setStatusMessage(
-      "Your inquiry has been prepared. Our strategy team will follow up shortly."
-    );
+    if (sending) return;
+    setSending(true);
+    setSubmitError("");
+    setStatusMessage("Sending your inquiry…");
+
+    // Honeypot: real visitors never fill this hidden field.
+    const gotcha = formRef.current
+      ? String(new FormData(formRef.current).get("_gotcha") ?? "")
+      : "";
+
+    try {
+      const res = await fetch(FORM_ENDPOINT, {
+        method: "POST",
+        headers: { "Content-Type": "application/json", Accept: "application/json" },
+        body: JSON.stringify({
+          ...fullValues,
+          _subject: `New inquiry: ${fullValues.service} — ${fullValues.company}`,
+          _gotcha: gotcha,
+        }),
+      });
+
+      if (!res.ok) {
+        const data = (await res.json().catch(() => null)) as {
+          errors?: { field?: string; message?: string }[];
+        } | null;
+        const fieldErrors: Partial<Record<FieldKey, string>> = {};
+        data?.errors?.forEach((er) => {
+          if (er.field && er.field in INITIAL_VALUES && er.message) {
+            fieldErrors[er.field as FieldKey] = er.message;
+          }
+        });
+        if (Object.keys(fieldErrors).length) {
+          setErrors((prev) => ({ ...prev, ...fieldErrors }));
+          setTouched((prev) => ({ ...prev, ...Object.fromEntries(Object.keys(fieldErrors).map((k) => [k, true])) }));
+        }
+        throw new Error(data?.errors?.[0]?.message || "Submission failed");
+      }
+
+      // Hand a small summary to the thank-you page (kept out of the URL).
+      try {
+        sessionStorage.setItem(
+          SUBMISSION_KEY,
+          JSON.stringify({ name: fullValues.name.trim(), service: fullValues.service })
+        );
+      } catch {
+        /* storage unavailable: thank-you page falls back to generic copy */
+      }
+      setSubmitted(true);
+      setStatusMessage("Your inquiry has been sent. Redirecting to the confirmation page.");
+      router.push("/thank-you");
+    } catch {
+      setSubmitError(
+        "We couldn't send your inquiry just now. Please try again, or email us directly at veltrixstech6@gmail.com."
+      );
+      setStatusMessage("Your inquiry could not be sent. Please try again.");
+    } finally {
+      setSending(false);
+    }
   };
 
   const handleReset = () => {
@@ -206,7 +265,7 @@ export function ContactCtaSection({
           <div className="lg:col-span-5">
             <Reveal>
               <span className="inline-flex items-center gap-2 rounded-full border border-white/14 bg-white/[0.05] px-3.5 py-1.5 font-mono text-xs uppercase tracking-[0.16em] text-[#B6FF33]">
-                Start With VeltrixTech
+                Start With VeltrixsTech
               </span>
 
               <h2
@@ -245,10 +304,10 @@ export function ContactCtaSection({
                       Email Address
                     </p>
                     <a
-                      href="mailto:hello@veltrixtech.com"
+                      href="mailto:veltrixstech6@gmail.com"
                       className="font-medium text-white hover:text-[#B6FF33]"
                     >
-                      hello@veltrixtech.com
+                      veltrixstech6@gmail.com
                     </a>
                   </div>
                 </div>
@@ -305,7 +364,7 @@ export function ContactCtaSection({
                   <div
                     role="status"
                     aria-live="polite"
-                    className="mt-8 rounded-2xl border border-[#B6FF33]/35 bg-[#B6FF33]/10 p-6"
+                    className="v8-pop-in mt-8 rounded-2xl border border-[#B6FF33]/35 bg-[#B6FF33]/10 p-6"
                   >
                     <div className="flex items-start gap-3">
                       <CheckCircle2
@@ -321,9 +380,8 @@ export function ContactCtaSection({
                           <span className="font-semibold text-[#B6FF33]">
                             {selectedService}
                           </span>{" "}
-                          ({values.company}) has been validated in this interactive
-                          preview. Connect your preferred CRM or email endpoint to
-                          route submissions live.
+                          ({values.company}) has been sent to our team. Taking you
+                          to your confirmation now…
                         </p>
                         <button
                           type="button"
@@ -343,6 +401,15 @@ export function ContactCtaSection({
                     aria-labelledby="cta-heading"
                     className="mt-6 space-y-5"
                   >
+                    {/* spam honeypot — hidden from people and assistive tech */}
+                    <input
+                      type="text"
+                      name="_gotcha"
+                      tabIndex={-1}
+                      autoComplete="off"
+                      aria-hidden="true"
+                      className="absolute -left-[9999px] h-0 w-0 opacity-0"
+                    />
                     <div className="grid grid-cols-1 gap-5 sm:grid-cols-2">
                       {/* Full Name */}
                       <div>
@@ -376,7 +443,7 @@ export function ContactCtaSection({
                         {showError("name") && (
                           <p
                             id={errorId("name")}
-                            className="mt-1.5 flex items-center gap-1.5 text-xs text-red-400"
+                            className="v8-pop-in mt-1.5 flex items-center gap-1.5 text-xs text-red-400"
                           >
                             <AlertCircle className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
                             <span>{errors.name}</span>
@@ -427,7 +494,7 @@ export function ContactCtaSection({
                         {showError("email") && (
                           <p
                             id={errorId("email")}
-                            className="mt-1.5 flex items-center gap-1.5 text-xs text-red-400"
+                            className="v8-pop-in mt-1.5 flex items-center gap-1.5 text-xs text-red-400"
                           >
                             <AlertCircle className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
                             <span>{errors.email}</span>
@@ -468,7 +535,7 @@ export function ContactCtaSection({
                         {showError("company") && (
                           <p
                             id={errorId("company")}
-                            className="mt-1.5 flex items-center gap-1.5 text-xs text-red-400"
+                            className="v8-pop-in mt-1.5 flex items-center gap-1.5 text-xs text-red-400"
                           >
                             <AlertCircle className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
                             <span>{errors.company}</span>
@@ -510,7 +577,7 @@ export function ContactCtaSection({
                         {showError("phone") && (
                           <p
                             id={errorId("phone")}
-                            className="mt-1.5 flex items-center gap-1.5 text-xs text-red-400"
+                            className="v8-pop-in mt-1.5 flex items-center gap-1.5 text-xs text-red-400"
                           >
                             <AlertCircle className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
                             <span>{errors.phone}</span>
@@ -585,7 +652,7 @@ export function ContactCtaSection({
                       {showError("message") && (
                         <p
                           id={errorId("message")}
-                          className="mt-1.5 flex items-center gap-1.5 text-xs text-red-400"
+                          className="v8-pop-in mt-1.5 flex items-center gap-1.5 text-xs text-red-400"
                         >
                           <AlertCircle className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
                           <span>{errors.message}</span>
@@ -593,16 +660,32 @@ export function ContactCtaSection({
                       )}
                     </div>
 
+                    {submitError && (
+                      <p
+                        role="alert"
+                        className="v8-pop-in flex items-start gap-2 rounded-xl border border-red-400/30 bg-red-500/10 px-4 py-3 text-sm text-red-300"
+                      >
+                        <AlertCircle className="mt-0.5 h-4 w-4 shrink-0" aria-hidden="true" />
+                        <span>{submitError}</span>
+                      </p>
+                    )}
+
                     <div className="flex flex-wrap items-center justify-between gap-4 pt-2">
                       <p className="text-xs text-slate-400">
                         Direct response within 1 business day.
                       </p>
                       <button
                         type="submit"
-                        className="inline-flex min-h-12 items-center gap-2 rounded-full bg-[#2563EB] px-7 py-3 text-sm font-semibold text-white shadow-[0_8px_28px_rgba(37,99,235,0.35)] transition-colors hover:bg-[#3B82F6]"
+                        disabled={sending}
+                        aria-busy={sending}
+                        className="inline-flex min-h-12 items-center gap-2 rounded-full bg-[#2563EB] px-7 py-3 text-sm font-semibold text-white shadow-[0_8px_28px_rgba(37,99,235,0.35)] transition-colors hover:bg-[#3B82F6] disabled:cursor-wait disabled:opacity-70"
                       >
-                        <span>Send Inquiry</span>
-                        <Send className="h-4 w-4" aria-hidden="true" />
+                        <span>{sending ? "Sending…" : "Send Inquiry"}</span>
+                        {sending ? (
+                          <span aria-hidden="true" className="h-4 w-4 animate-spin rounded-full border-2 border-white/40 border-t-white" />
+                        ) : (
+                          <Send className="h-4 w-4" aria-hidden="true" />
+                        )}
                       </button>
                     </div>
                   </form>

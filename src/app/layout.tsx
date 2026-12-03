@@ -24,11 +24,12 @@ const jetbrainsMono = JetBrains_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "VeltrixTech | Engineering Innovation. Empowering Tomorrow.",
+  metadataBase: new URL("https://www.veltrixstech.com"),
+  title: "VeltrixsTech | Engineering Innovation. Empowering Tomorrow.",
   description:
-    "From powerful branding to performance marketing, VeltrixTech combines strategy, creativity, technology, and data to turn attention into measurable digital growth.",
+    "From powerful branding to performance marketing, VeltrixsTech combines strategy, creativity, technology, and data to turn attention into measurable digital growth.",
   keywords: [
-    "VeltrixTech",
+    "VeltrixsTech",
     "digital marketing agency",
     "performance marketing",
     "brand strategy",
@@ -37,7 +38,7 @@ export const metadata: Metadata = {
     "AI marketing automation",
   ],
   openGraph: {
-    title: "VeltrixTech | Digital Experiences That Drive Growth",
+    title: "VeltrixsTech | Digital Experiences That Drive Growth",
     description:
       "Engineering Innovation. Empowering Tomorrow. Strategy, creative excellence, technology, and performance marketing built for ambitious brands.",
     type: "website",

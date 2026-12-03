@@ -1,7 +1,7 @@
 "use client";
 
 import React, { useEffect, useId, useRef, useState } from "react";
-import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
+import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 import { ArrowUpRight, Send, Sparkles, X } from "lucide-react";
 
 const WHATSAPP_DISPLAY = "9516981528";
@@ -28,7 +28,7 @@ const QUICK_TOPICS: QuickTopic[] = [
     reply:
       "Great choice. Our performance team builds full-funnel paid search & social campaigns engineered for measurable ROI. Tap below to chat directly with our strategist on WhatsApp.",
     prefill:
-      "Hi VeltrixTech! I'd like to discuss Performance Marketing & Paid Ads for my brand.",
+      "Hi VeltrixsTech! I'd like to discuss Performance Marketing & Paid Ads for my brand.",
   },
   {
     id: "web",
@@ -36,7 +36,7 @@ const QUICK_TOPICS: QuickTopic[] = [
     reply:
       "We craft high-converting, ultra-fast websites and distinctive brand systems. Let's continue on WhatsApp so we can review your goals and timeline.",
     prefill:
-      "Hi VeltrixTech! I'm looking for Website Design & Development.",
+      "Hi VeltrixsTech! I'm looking for Website Design & Development.",
   },
   {
     id: "seo",
@@ -44,7 +44,7 @@ const QUICK_TOPICS: QuickTopic[] = [
     reply:
       "We pair technical SEO architecture with authority content to capture high-intent organic demand. Message us on WhatsApp to start a site & growth audit.",
     prefill:
-      "Hi VeltrixTech! I want to improve our SEO and organic growth.",
+      "Hi VeltrixsTech! I want to improve our SEO and organic growth.",
   },
   {
     id: "ai",
@@ -52,7 +52,7 @@ const QUICK_TOPICS: QuickTopic[] = [
     reply:
       "We build intelligent CRM routing, lead scoring, and marketing automation workflows. Hop onto WhatsApp to explore what we can automate for your team.",
     prefill:
-      "Hi VeltrixTech! I'm interested in AI & Marketing Automation.",
+      "Hi VeltrixsTech! I'm interested in AI & Marketing Automation.",
   },
 ];
 
@@ -60,7 +60,7 @@ const INITIAL_MESSAGES: ChatMessage[] = [
   {
     id: "welcome-1",
     sender: "bot",
-    text: "Welcome to VeltrixTech. Ask a question or pick a focus below to connect with our growth team on WhatsApp.",
+    text: "Welcome to VeltrixsTech. Ask a question or pick a focus below to connect with our growth team on WhatsApp.",
     time: "Online",
   },
 ];
@@ -83,7 +83,7 @@ export function WhatsAppChatbot() {
   const [messages, setMessages] = useState<ChatMessage[]>(INITIAL_MESSAGES);
   const [inputText, setInputText] = useState("");
   const [activePrefill, setActivePrefill] = useState(
-    "Hi VeltrixTech! I'd like to discuss growing my brand."
+    "Hi VeltrixsTech! I'd like to discuss growing my brand."
   );
 
   const panelId = useId();
@@ -182,7 +182,7 @@ export function WhatsAppChatbot() {
           <motion.section
             id={panelId}
             role="dialog"
-            aria-label="VeltrixTech WhatsApp Chatbot"
+            aria-label="VeltrixsTech WhatsApp Chatbot"
             initial={
               prefersReduced
                 ? { opacity: 1 }
@@ -209,7 +209,7 @@ export function WhatsAppChatbot() {
                 </div>
                 <div>
                   <p className="flex items-center gap-1.5 font-display text-sm font-bold text-white">
-                    <span>VeltrixTech Assistant</span>
+                    <span>VeltrixsTech Assistant</span>
                     <Sparkles className="h-3.5 w-3.5 text-[#B6FF33]" aria-hidden="true" />
                   </p>
                   <p className="font-mono text-[11px] text-[#25D366]">

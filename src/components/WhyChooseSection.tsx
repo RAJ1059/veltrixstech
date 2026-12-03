@@ -33,7 +33,7 @@ export function WhyChooseSection() {
           <div className="lg:col-span-5 lg:sticky lg:top-28">
             <Reveal>
               <p className="font-mono text-xs font-semibold uppercase tracking-[0.18em] text-[#2563EB]">
-                Why VeltrixTech
+                Why VeltrixsTech
               </p>
               <h2
                 id="why-heading"
