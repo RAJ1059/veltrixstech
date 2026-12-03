@@ -206,7 +206,7 @@ export function ContactCtaSection({
           <div className="lg:col-span-5">
             <Reveal>
               <span className="inline-flex items-center gap-2 rounded-full border border-white/14 bg-white/[0.05] px-3.5 py-1.5 font-mono text-xs uppercase tracking-[0.16em] text-[#B6FF33]">
-                Start With V8 Group
+                Start With VeltrixTech
               </span>
 
               <h2
@@ -242,13 +242,13 @@ export function ContactCtaSection({
                   </span>
                   <div>
                     <p className="font-mono text-[11px] uppercase tracking-wider text-slate-400">
-                      Email Placeholder
+                      Email Address
                     </p>
                     <a
-                      href="mailto:hello@v8group.example"
+                      href="mailto:hello@veltrixtech.com"
                       className="font-medium text-white hover:text-[#B6FF33]"
                     >
-                      hello@v8group.example
+                      hello@veltrixtech.com
                     </a>
                   </div>
                 </div>
@@ -259,13 +259,13 @@ export function ContactCtaSection({
                   </span>
                   <div>
                     <p className="font-mono text-[11px] uppercase tracking-wider text-slate-400">
-                      Phone Placeholder
+                      Mobile / WhatsApp
                     </p>
                     <a
-                      href="tel:+15550180800"
+                      href="tel:+919516981528"
                       className="font-medium text-white hover:text-[#B6FF33]"
                     >
-                      +1 (555) 018-0800
+                      +91 95169 81528
                     </a>
                   </div>
                 </div>

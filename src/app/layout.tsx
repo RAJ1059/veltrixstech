@@ -24,11 +24,11 @@ const jetbrainsMono = JetBrains_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "V8 Group | Next-Generation Digital Marketing & Growth Studio",
+  title: "VeltrixTech | Engineering Innovation. Empowering Tomorrow.",
   description:
-    "From powerful branding to performance marketing, V8 Group combines strategy, creativity, technology, and data to turn attention into measurable digital growth.",
+    "From powerful branding to performance marketing, VeltrixTech combines strategy, creativity, technology, and data to turn attention into measurable digital growth.",
   keywords: [
-    "V8 Group",
+    "VeltrixTech",
     "digital marketing agency",
     "performance marketing",
     "brand strategy",
@@ -37,9 +37,9 @@ export const metadata: Metadata = {
     "AI marketing automation",
   ],
   openGraph: {
-    title: "V8 Group | Digital Experiences That Drive Growth",
+    title: "VeltrixTech | Digital Experiences That Drive Growth",
     description:
-      "Strategy, creative excellence, technology, and performance marketing built for ambitious brands.",
+      "Engineering Innovation. Empowering Tomorrow. Strategy, creative excellence, technology, and performance marketing built for ambitious brands.",
     type: "website",
   },
 };

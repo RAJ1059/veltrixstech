@@ -124,7 +124,7 @@ export function Hero() {
                 aria-hidden="true"
                 className="h-2 w-2 rounded-full bg-[#B6FF33] shadow-[0_0_10px_#B6FF33]"
               />
-              <span>V8 Group — Digital Growth Studio</span>
+              <span>VeltrixTech — Engineering Innovation</span>
             </motion.div>
 
             <motion.h1
@@ -241,7 +241,7 @@ export function Hero() {
                     <span className="h-2.5 w-2.5 rounded-full bg-[#B6FF33]" />
                   </div>
                   <span className="font-mono text-xs tracking-wider text-slate-400">
-                    V8 // GROWTH OS
+                    VELTRIX // GROWTH OS
                   </span>
                 </div>
 

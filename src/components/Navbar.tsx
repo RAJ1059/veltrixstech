@@ -90,7 +90,7 @@ export function Navbar() {
       <div className="mx-auto flex max-w-7xl items-center justify-between gap-4 px-5 sm:px-8">
         <a
           href="#home"
-          aria-label="V8 Group home"
+          aria-label="VeltrixTech home"
           className="inline-flex items-center rounded-lg py-1 transition-opacity hover:opacity-90"
         >
           <BrandLogo variant="dark" />
@@ -214,7 +214,7 @@ export function Navbar() {
               <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
             </a>
             <p className="mt-4 text-center text-xs text-slate-400">
-              hello@v8group.example
+              hello@veltrixtech.com
             </p>
           </div>
         </div>

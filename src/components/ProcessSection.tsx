@@ -53,7 +53,7 @@ export function ProcessSection() {
 
           <div
             role="tablist"
-            aria-label="V8 Group 4-step growth process"
+            aria-label="VeltrixTech 4-step growth process"
             className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4"
           >
             {PROCESS_STEPS.map((item, idx) => {
