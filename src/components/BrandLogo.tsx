@@ -12,19 +12,20 @@ export function BrandLogo({
   size = "sm",
   className = "",
 }: BrandLogoProps) {
-  const heightClass = size === "md" ? "h-12 w-auto" : "h-9 sm:h-10 w-auto";
-  const containerClass =
+  const heightClass =
+    size === "md" ? "h-12 sm:h-14 w-auto" : "h-9 sm:h-11 w-auto";
+  const src =
     variant === "dark"
-      ? "rounded-xl bg-white/95 px-2.5 py-1 shadow-[0_4px_18px_rgba(0,0,0,0.35)] ring-1 ring-white/20"
-      : "";
+      ? "/images/veltrixtech-logo-dark.png"
+      : "/images/veltrixtech-logo.png";
 
   return (
-    <span className={`inline-flex items-center ${containerClass} ${className}`}>
+    <span className={`inline-flex items-center ${className}`}>
       <Image
-        src="/images/veltrixtech-logo.png"
+        src={src}
         alt="VeltrixTech — Engineering Innovation. Empowering Tomorrow."
-        width={966}
-        height={434}
+        width={938}
+        height={217}
         priority
         className={`${heightClass} object-contain`}
       />
