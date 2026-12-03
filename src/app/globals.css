@@ -1,26 +1,197 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
-
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --font-display: var(--font-display);
+  --font-sans: var(--font-sans);
+  --font-mono: var(--font-mono);
+  --color-obsidian: #07090E;
+  --color-obsidian-card: #0E121B;
+  --color-obsidian-elevated: #141A26;
+  --color-alabaster: #F7F8FA;
+  --color-cobalt: #2563EB;
+  --color-cobalt-bright: #3B82F6;
+  --color-lime-signal: #B6FF33;
+  --color-cyan-mist: #38BDF8;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
   }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+html {
+  scroll-padding-top: 5.5rem;
+}
+
+/* Global accessible focus ring */
+:where(a:any-link, button, input, select, textarea, summary, [tabindex]):focus-visible {
+  outline: 2.5px solid #3B82F6;
+  outline-offset: 3px;
+}
+
+/* Screen-reader only utility that reveals on focus (e.g., skip link) */
+.visually-hidden:where(:not(:focus-within, :active)) {
+  position: absolute !important;
+  clip-path: inset(50%) !important;
+  overflow: hidden !important;
+  width: 1px !important;
+  height: 1px !important;
+  margin: -1px !important;
+  padding: 0 !important;
+  border: 0 !important;
+  white-space: nowrap !important;
+}
+
+/* Architectural grid surfaces */
+.bg-tech-grid-dark {
+  background-image:
+    linear-gradient(to right, rgba(255, 255, 255, 0.045) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.045) 1px, transparent 1px);
+  background-size: 64px 64px;
+}
+
+.bg-tech-grid-light {
+  background-image:
+    linear-gradient(to right, rgba(10, 13, 20, 0.045) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(10, 13, 20, 0.045) 1px, transparent 1px);
+  background-size: 64px 64px;
+}
+
+/* Infinite marquee animation — only enabled when motion is allowed */
+@keyframes v8-marquee {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+.marquee-track {
+  display: flex;
+  width: max-content;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .marquee-track[data-paused="false"] {
+    animation: v8-marquee 34s linear infinite;
+  }
+  .marquee-track[data-paused="false"]:hover,
+  .marquee-track[data-paused="false"]:focus-within {
+    animation-play-state: paused;
+  }
+}
+
+/* Native accessible modal dialog styling */
+dialog.v8-dialog {
+  margin: auto;
+  max-width: min(92vw, 48rem);
+  max-height: min(88dvh, 52rem);
+  border-radius: 1.25rem;
+  padding: 0;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  background: #0E121B;
+  color: #F4F6FA;
+  box-shadow: 0 32px 96px rgba(0, 0, 0, 0.65);
+}
+
+dialog.v8-dialog::backdrop {
+  background: rgba(4, 6, 11, 0.78);
+  backdrop-filter: blur(8px);
+}
+
+/* Accessible mobile drawer dialog */
+dialog.v8-mobile-drawer {
+  inset: 0;
+  margin: 0;
+  margin-inline-start: auto;
+  width: min(88vw, 24rem);
+  height: 100dvh;
+  max-width: none;
+  max-height: none;
+  border-radius: 0;
+  border-left: 1px solid rgba(255, 255, 255, 0.1);
+  background: #07090E;
+  color: #F4F6FA;
+  padding: 0;
+}
+
+dialog.v8-mobile-drawer::backdrop {
+  background: rgba(4, 6, 11, 0.75);
+  backdrop-filter: blur(6px);
+}
+
+/* Carousel scroll track */
+.v8-carousel-track {
+  display: flex;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  overscroll-behavior-x: contain;
+  scrollbar-width: none;
+}
+
+.v8-carousel-track::-webkit-scrollbar {
+  display: none;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .v8-carousel-track {
+    scroll-behavior: smooth;
+  }
+}
+
+/* Form validation: deferred error styles after user interaction */
+.v8-input {
+  font: inherit;
+  font-size: max(1rem, 1em);
+  min-height: 48px;
+}
+
+.v8-input:is(:user-invalid, .user-invalid-fallback) {
+  border-color: #EF4444;
+  background-color: rgba(239, 68, 68, 0.08);
+}
+
+.v8-input:user-valid {
+  border-color: rgba(182, 255, 51, 0.55);
+}
+
+/* Subtle animated gradient orb */
+@keyframes v8-float-slow {
+  0%, 100% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  50% {
+    transform: translate3d(18px, -16px, 0) scale(1.04);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .animate-float-slow {
+    animation: v8-float-slow 12s ease-in-out infinite;
+  }
+}
+
+/* Glowing WhatsApp chatbot button aura */
+@keyframes v8-whatsapp-glow {
+  0%, 100% {
+    transform: scale(1);
+    opacity: 0.65;
+  }
+  50% {
+    transform: scale(1.22);
+    opacity: 0.15;
+  }
+}
+
+.whatsapp-glow-ring {
+  opacity: 0.45;
+  box-shadow: 0 0 28px rgba(37, 211, 102, 0.55), 0 0 54px rgba(182, 255, 51, 0.25);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .whatsapp-glow-ring {
+    animation: v8-whatsapp-glow 2.6s ease-in-out infinite;
+  }
 }
