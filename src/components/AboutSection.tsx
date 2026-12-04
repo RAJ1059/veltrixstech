@@ -103,7 +103,7 @@ export function AboutSection() {
             <Reveal delay={0.18}>
               <div className="mt-8 flex items-center gap-4">
                 <a
-                  href="#process"
+                  href="/about"
                   className="inline-flex min-h-11 items-center gap-2 rounded-full bg-[#0A0D14] px-6 py-3 text-sm font-semibold text-white transition-colors hover:bg-[#1e2638]"
                 >
                   <span>Explore Our Process</span>

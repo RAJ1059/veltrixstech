@@ -476,4 +476,42 @@ footer a[aria-label]:not([aria-label*="home"]):hover {
 }
 @media (prefers-reduced-motion: no-preference) {
   .nav-in { animation: v8-nav-in 0.6s cubic-bezier(0.22, 1, 0.36, 1) 0.1s backwards; }
+/* ---------- Inner-page animations ---------- */
+@keyframes p-aurora {
+  0%, 100% { transform: translate3d(0, 0, 0) scale(1); }
+  33% { transform: translate3d(6%, -8%, 0) scale(1.15); }
+  66% { transform: translate3d(-7%, 6%, 0) scale(0.95); }
+}
+@keyframes p-spin { to { transform: rotate(360deg); } }
+@keyframes p-shimmer {
+  0% { background-position: 0% 50%; }
+  100% { background-position: 200% 50%; }
+}
+@keyframes p-ticker { to { transform: translateX(-50%); } }
+@keyframes p-pulse-ring {
+  0% { transform: scale(0.8); opacity: 0.7; }
+  100% { transform: scale(2.2); opacity: 0; }
+}
+@keyframes p-bob {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-12px); }
+}
+.p-aurora { animation: p-aurora 18s ease-in-out infinite; }
+.p-aurora-slow { animation: p-aurora 26s ease-in-out infinite reverse; }
+.p-spin-slow { animation: p-spin 40s linear infinite; }
+.p-spin-rev { animation: p-spin 60s linear infinite reverse; }
+.p-bob { animation: p-bob 6s ease-in-out infinite; }
+.p-ticker { animation: p-ticker 32s linear infinite; width: max-content; }
+.p-pulse-ring { animation: p-pulse-ring 2.4s ease-out infinite; }
+.p-shimmer-text {
+  background: linear-gradient(90deg, #F4F6FA, #B6FF33, #38BDF8, #F4F6FA);
+  background-size: 200% auto;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: p-shimmer 6s linear infinite;
+}
+@media (prefers-reduced-motion: reduce) {
+  .p-aurora, .p-aurora-slow, .p-spin-slow, .p-spin-rev, .p-bob,
+  .p-ticker, .p-pulse-ring, .p-shimmer-text { animation: none; }
 }

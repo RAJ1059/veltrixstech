@@ -120,7 +120,7 @@ function ServiceCard({
           <div className="relative mt-auto border-t border-white/[0.08] pt-4">
             <div className="mt-2">
               <MagneticButton
-                href="#contact"
+                href="/contact"
                 onClick={() => onSelect?.(service.title)}
                 className="group/cta inline-flex items-center gap-1.5 text-xs font-semibold text-slate-200 transition-colors hover:text-[#B6FF33]"
               >

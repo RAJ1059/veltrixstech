@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useRef, useState } from "react";
+import Link from "next/link";
 import { ArrowUpRight, Globe, Mail, Phone, X } from "lucide-react";
 import { NAV_ITEMS, SERVICES } from "@/data/site-data";
 import { BrandLogo } from "./BrandLogo";
@@ -37,9 +38,9 @@ export function Footer({ onSelectService }: FooterProps) {
         <div className="grid grid-cols-1 gap-12 lg:grid-cols-12">
           {/* Brand Summary Column */}
           <div className="lg:col-span-4">
-            <a href="#home" aria-label="VeltrixsTech home" className="inline-flex">
+            <Link href="/" aria-label="VeltrixsTech home" className="inline-flex">
               <BrandLogo variant="dark" size="md" />
-            </a>
+            </Link>
             <p className="mt-5 max-w-sm text-sm leading-relaxed text-slate-400">
               VeltrixsTech — Engineering Innovation. Empowering Tomorrow. A
               next-generation digital marketing and technology studio uniting
@@ -77,13 +78,13 @@ export function Footer({ onSelectService }: FooterProps) {
                   X
                 </span>
               </a>
-              <a
-                href="#home"
+              <Link
+                href="/"
                 aria-label="VeltrixsTech global web portal"
                 className="inline-flex min-h-10 min-w-10 items-center justify-center rounded-xl border border-white/12 bg-white/[0.04] text-slate-300 transition-colors hover:border-[#B6FF33]/50 hover:text-[#B6FF33]"
               >
                 <Globe className="h-4 w-4" aria-hidden="true" />
-              </a>
+              </Link>
             </div>
           </div>
 
@@ -115,7 +116,7 @@ export function Footer({ onSelectService }: FooterProps) {
               {SERVICES.map((svc) => (
                 <li key={svc.id}>
                   <a
-                    href="#services"
+                    href="/services"
                     onClick={() => onSelectService?.(svc.title)}
                     className="inline-block py-0.5 text-slate-400 transition-colors hover:text-[#B6FF33]"
                   >
@@ -153,7 +154,7 @@ export function Footer({ onSelectService }: FooterProps) {
             </ul>
 
             <a
-              href="#contact"
+              href="/contact"
               className="mt-6 inline-flex min-h-10 items-center gap-2 rounded-full border border-white/15 bg-white/[0.04] px-4 py-2 text-xs font-semibold text-white transition-colors hover:border-[#B6FF33] hover:text-[#B6FF33]"
             >
               <span>Start a Project</span>

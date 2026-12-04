@@ -5,12 +5,12 @@ export interface NavItem {
 }
 
 export const NAV_ITEMS: NavItem[] = [
-  { label: "Home", href: "#home", id: "home" },
-  { label: "About", href: "#about", id: "about" },
-  { label: "Services", href: "#services", id: "services" },
-  { label: "Our Work", href: "#work", id: "work" },
-  { label: "Insights", href: "#insights", id: "insights" },
-  { label: "Contact", href: "#contact", id: "contact" },
+  { label: "Home", href: "/", id: "home" },
+  { label: "About", href: "/about", id: "about" },
+  { label: "Services", href: "/services", id: "services" },
+  { label: "Our Work", href: "/work", id: "work" },
+  { label: "Insights", href: "/insights", id: "insights" },
+  { label: "Contact", href: "/contact", id: "contact" },
 ];
 
 export interface PartnerPlaceholder {

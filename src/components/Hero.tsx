@@ -78,7 +78,7 @@ export function Hero() {
               className="hero-in mt-9 flex flex-wrap items-center gap-4"
             >
               <MagneticButton
-                href="#contact"
+                href="/contact"
                 className="group inline-flex min-h-12 items-center gap-2.5 rounded-full bg-[#B6FF33] px-7 py-3.5 text-sm font-bold text-[#07090E] shadow-[0_0_32px_rgba(182,255,51,0.25)] transition-all duration-200 hover:bg-[#c8ff61] hover:shadow-[0_0_40px_rgba(182,255,51,0.42)] sm:text-base"
               >
                 <span>Let&apos;s Build Something</span>
@@ -89,7 +89,7 @@ export function Hero() {
               </MagneticButton>
 
               <a
-                href="#work"
+                href="/work"
                 className="group inline-flex min-h-12 items-center gap-2 rounded-full border border-white/16 bg-white/[0.03] px-7 py-3.5 text-sm font-semibold text-white transition-all duration-200 hover:border-white/30 hover:bg-white/[0.08] sm:text-base"
               >
                 <span>Explore Our Work</span>

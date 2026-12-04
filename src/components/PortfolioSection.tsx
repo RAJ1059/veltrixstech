@@ -194,7 +194,7 @@ export function PortfolioSection() {
                 ))}
               </div>
               <a
-                href="#contact"
+                href="/contact"
                 onClick={closeModal}
                 className="inline-flex min-h-11 items-center gap-2 rounded-full bg-[#B6FF33] px-5 py-2.5 text-sm font-semibold text-[#07090E] transition-colors hover:bg-[#c8ff61]"
               >
