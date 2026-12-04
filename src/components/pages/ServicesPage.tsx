@@ -1,112 +1,289 @@
 "use client";
 
 import Link from "next/link";
-import { useState } from "react";
-import { AnimatePresence, motion } from "framer-motion";
-import { ArrowUpRight, Check, Plus } from "lucide-react";
-import { PROCESS_STEPS, SERVICES } from "@/data/site-data";
-import { Reveal } from "../MotionPrimitives";
+import { useMemo, useState } from "react";
+import { AnimatePresence, motion } from "motion/react";
+import { ArrowDown, ArrowUpRight, Eye, RefreshCcw, ShieldCheck, Unplug } from "lucide-react";
+import { AnimatedCounter, Reveal } from "../MotionPrimitives";
 import { Ticker } from "./Ticker";
 
-const ACCENT = {
-  cobalt: "from-[#2563EB]/35",
-  lime: "from-[#B6FF33]/25",
-  cyan: "from-[#38BDF8]/30",
-} as const;
+type Cat = "Strategy & Brand" | "SEO & Content" | "Social & Community" | "Paid Media" | "Web & Product" | "AI Automation" | "Analytics & Ops";
+
+interface Offer {
+  code: string;
+  name: string;
+  desc: string;
+  outcome: string;
+  cat: Cat;
+}
+
+const CATS: Cat[] = ["Strategy & Brand", "SEO & Content", "Social & Community", "Paid Media", "Web & Product", "AI Automation", "Analytics & Ops"];
+
+const OFFERS: Offer[] = [
+  { code: "PS", name: "Positioning Sprint", desc: "A two-week sprint that sharpens who you are for and why you win.", outcome: "Message clarity up 2–3×", cat: "Strategy & Brand" },
+  { code: "BS", name: "Brand System", desc: "Identity, tone and a design kit built to be tested at speed.", outcome: "Creative output 40% faster", cat: "Strategy & Brand" },
+  { code: "GM", name: "Go-To-Market Map", desc: "Channels, offers and a 90-day plan tied to revenue targets.", outcome: "Launch time cut by 30%", cat: "Strategy & Brand" },
+  { code: "TA", name: "Technical Audit", desc: "Crawl, index and speed issues found and ranked by impact.", outcome: "Organic traffic up 35–80%", cat: "SEO & Content" },
+  { code: "IM", name: "Intent Mapper", desc: "Keyword and topic architecture built around buyer intent.", outcome: "High-intent visits up 2×", cat: "SEO & Content" },
+  { code: "AC", name: "Authority Content", desc: "Expert-led articles and pages that earn links and rankings.", outcome: "Top-10 rankings in 90 days", cat: "SEO & Content" },
+  { code: "LB", name: "Link Builder", desc: "Digital PR and partnerships that raise domain authority.", outcome: "Referring domains up 60%", cat: "SEO & Content" },
+  { code: "ES", name: "Editorial System", desc: "A repeatable content calendar across every social channel.", outcome: "Engagement up 3×", cat: "Social & Community" },
+  { code: "CP", name: "Creator Partnerships", desc: "Vetted creators matched to your audience and budget.", outcome: "CPM down 45%", cat: "Social & Community" },
+  { code: "CL", name: "Community Loop", desc: "Always-on moderation, replies and member programs.", outcome: "Repeat engagement up 50%", cat: "Social & Community" },
+  { code: "SC", name: "Search Campaigns", desc: "Structured Google and Bing accounts built to scale profitably.", outcome: "Cost per lead down 30–50%", cat: "Paid Media" },
+  { code: "PM", name: "Paid Social Studio", desc: "Weekly creative testing across Meta, LinkedIn and TikTok.", outcome: "ROAS up 1.8×", cat: "Paid Media" },
+  { code: "RT", name: "Retargeting Engine", desc: "Sequenced follow-up that brings visitors back to convert.", outcome: "Conversion rate up 25%", cat: "Paid Media" },
+  { code: "WD", name: "Website Design", desc: "Premium, conversion-led sites built on modern frameworks.", outcome: "Sub-second load times", cat: "Web & Product" },
+  { code: "LP", name: "Landing Lab", desc: "Rapid landing pages with built-in A/B testing.", outcome: "Conversion up 20–40%", cat: "Web & Product" },
+  { code: "CR", name: "CRO Sprint", desc: "Research-backed fixes for your worst-performing funnel steps.", outcome: "Revenue per visit up 18%", cat: "Web & Product" },
+  { code: "CB", name: "Chat Concierge", desc: "An AI assistant that answers, qualifies and books meetings.", outcome: "First response under 60s", cat: "AI Automation" },
+  { code: "FU", name: "Follow-up Flows", desc: "Email, WhatsApp and SMS sequences that never drop a lead.", outcome: "Contact rate 18% → 90%+", cat: "AI Automation" },
+  { code: "LS", name: "Lead Scorer", desc: "Scores every lead against your rubric so sales calls the right ones.", outcome: "Sales cycle 25% shorter", cat: "AI Automation" },
+  { code: "CW", name: "Content Workflow", desc: "AI-assisted drafting with human review and brand guardrails.", outcome: "Saves 20+ hours a week", cat: "AI Automation" },
+  { code: "DB", name: "Growth Dashboard", desc: "One live view of spend, pipeline and revenue.", outcome: "Reporting time down 80%", cat: "Analytics & Ops" },
+  { code: "AT", name: "Attribution Model", desc: "See which channels actually create revenue.", outcome: "Wasted spend cut by 15–25%", cat: "Analytics & Ops" },
+  { code: "TS", name: "Tracking Setup", desc: "Clean tags, events and consent for trustworthy data.", outcome: "Data accuracy above 95%", cat: "Analytics & Ops" },
+  { code: "RV", name: "Revenue Ops Review", desc: "Quarterly audit of tools, process and handoffs.", outcome: "Lead leakage down 30%", cat: "Analytics & Ops" },
+];
+
+const STATS = [
+  { v: 24, s: "", l: "Offers", p: "" },
+  { v: 7, s: "", l: "Disciplines", p: "" },
+  { v: 60, s: "s", l: "First response", p: "<" },
+  { v: 12, s: " wk", l: "Avg. to first win", p: "" },
+];
+
+const PAINS = [
+  { q: "Leads arrive and go cold.", d: "Nobody replies fast enough.", pick: "Speed to first contact", items: ["Chat Concierge", "Follow-up Flows", "Lead Scorer"], text: "Instant replies and automated follow-up lifted one client's contact rate from 18% to 94%.", live: "Typically live in two weeks" },
+  { q: "Nobody finds us online.", d: "Great product, invisible in search.", pick: "Own your search results", items: ["Technical Audit", "Intent Mapper", "Authority Content"], text: "Fix the technical base, map real intent, then publish content that earns rankings.", live: "First gains in 60–90 days" },
+  { q: "Traffic comes but won't convert.", d: "Visitors bounce before they act.", pick: "Fix the funnel", items: ["Landing Lab", "CRO Sprint", "Website Design"], text: "Test faster pages and clearer offers against your current baseline.", live: "First test live in 10 days" },
+  { q: "We're spending and can't say why.", d: "Reports disagree with each other.", pick: "See what really works", items: ["Attribution Model", "Tracking Setup", "Growth Dashboard"], text: "One trusted set of numbers, so budget moves to what drives revenue.", live: "Dashboard live in three weeks" },
+];
+
+const TRUST = [
+  { i: Eye, t: "Auditable", d: "Every action and report is open to your team." },
+  { i: ShieldCheck, t: "Compliant", d: "Consent, privacy and brand rules built in." },
+  { i: Unplug, t: "Portable", d: "Your data and assets stay yours, no lock-in." },
+  { i: RefreshCcw, t: "Reversible", d: "Pause or change course any month." },
+];
 
 export function ServicesPage() {
-  const [open, setOpen] = useState<string>(SERVICES[0].id);
+  const [cat, setCat] = useState<Cat | "All">("All");
+  const [showAll, setShowAll] = useState(false);
+  const [pain, setPain] = useState(0);
+
+  const filtered = useMemo(() => OFFERS.filter((o) => cat === "All" || o.cat === cat), [cat]);
+  const visible = showAll || cat !== "All" ? filtered : filtered.slice(0, 12);
+  const rec = PAINS[pain];
 
   return (
     <>
-      {/* Centered hero with orbit */}
-      <section className="relative overflow-hidden border-b border-white/10 px-5 py-24 text-center sm:px-8 lg:py-32">
-        <div className="pointer-events-none absolute left-1/2 top-1/2 h-[560px] w-[560px] -translate-x-1/2 -translate-y-1/2">
-          <div className="p-spin-slow absolute inset-0 rounded-full border border-dashed border-white/15">
-            <span className="absolute -top-2 left-1/2 h-4 w-4 rounded-full bg-[#B6FF33] shadow-[0_0_24px_#B6FF33]" />
-          </div>
-          <div className="p-spin-rev absolute inset-16 rounded-full border border-white/10">
-            <span className="absolute -bottom-2 left-1/2 h-3 w-3 rounded-full bg-[#38BDF8] shadow-[0_0_20px_#38BDF8]" />
-          </div>
-        </div>
-        <div className="relative mx-auto max-w-3xl">
-          <motion.span initial={{ opacity: 0, scale: 0.8 }} animate={{ opacity: 1, scale: 1 }} className="inline-block rounded-full border border-[#B6FF33]/40 bg-[#B6FF33]/10 px-4 py-1.5 font-mono text-xs uppercase tracking-widest text-[#B6FF33]">
-            Services
-          </motion.span>
-          <motion.h1 initial={{ opacity: 0, y: 30 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.1, duration: 0.7 }} className="mt-6 font-display text-5xl font-extrabold leading-tight tracking-tight sm:text-7xl">
-            One team. <span className="p-shimmer-text">Every growth lever.</span>
-          </motion.h1>
-          <motion.p initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 0.3 }} className="mx-auto mt-6 max-w-xl text-lg text-slate-300">
-            From first impression to repeat revenue, we design, build and optimise the full journey.
+      {/* 1. Hero */}
+      <section className="relative overflow-hidden border-b border-white/10 px-5 pb-16 pt-20 sm:px-8 lg:pt-28">
+        <div className="p-aurora absolute left-1/2 top-0 h-96 w-[40rem] -translate-x-1/2 rounded-full bg-[#2563EB]/20 blur-[120px]" />
+        <div className="relative mx-auto max-w-7xl">
+          <h1 className="font-display text-[clamp(3rem,9vw,7.5rem)] font-extrabold leading-[0.95] tracking-tighter">
+            <motion.span initial={{ opacity: 0, y: 40 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.7 }} className="block">
+              24 offers.
+            </motion.span>
+            <motion.span initial={{ opacity: 0, y: 40 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.7, delay: 0.12 }} className="p-shimmer-text block">
+              One growth engine.
+            </motion.span>
+          </h1>
+          <motion.p initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 0.35 }} className="mt-8 max-w-2xl text-lg text-slate-300">
+            Strategy, search, social, paid media, web and AI — working from one brief, one dashboard and one number they answer to.
           </motion.p>
+          <motion.a
+            href="#roster"
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            transition={{ delay: 0.5 }}
+            className="mt-8 inline-flex items-center gap-2 rounded-full bg-[#B6FF33] px-7 py-3.5 font-semibold text-[#07090E] transition hover:bg-[#c8ff61]"
+          >
+            See the roster <ArrowDown className="h-4 w-4" aria-hidden="true" />
+          </motion.a>
+
+          <div className="mt-14 grid grid-cols-2 gap-px overflow-hidden rounded-3xl border border-white/10 bg-white/10 lg:grid-cols-4">
+            {STATS.map((s) => (
+              <div key={s.l} className="bg-[#0A0D14] p-7">
+                <p className="font-display text-4xl font-extrabold sm:text-5xl">
+                  {s.p}
+                  <AnimatedCounter target={s.v} suffix={s.s} />
+                </p>
+                <p className="mt-2 text-sm text-slate-400">{s.l}</p>
+              </div>
+            ))}
+          </div>
         </div>
       </section>
 
-      <Ticker words={["SEO", "Paid Media", "Social", "Web", "Branding", "Automation"]} />
+      <Ticker words={["PS", "TA", "IM", "SC", "WD", "CB", "FU", "AT", "DB"]} />
 
-      {/* Accordion */}
-      <section className="mx-auto max-w-5xl px-5 py-20 sm:px-8">
-        <div className="divide-y divide-white/10 border-y border-white/10">
-          {SERVICES.map((s) => {
-            const isOpen = open === s.id;
-            return (
-              <div key={s.id}>
+      {/* 2. Roster */}
+      <section id="roster" className="mx-auto max-w-7xl px-5 py-20 sm:px-8">
+        <Reveal>
+          <h2 className="font-display text-4xl font-bold sm:text-6xl">The roster</h2>
+          <p className="mt-3 text-lg text-slate-300">Pick the part of the funnel you&apos;re fixing.</p>
+          <p className="mt-2 text-xs italic text-slate-500">
+            Demo figures shown as typical ranges, measured against each client&apos;s own baseline.
+          </p>
+        </Reveal>
+
+        <div className="mt-10 grid gap-8 lg:grid-cols-[250px_1fr]">
+          {/* Left sidebar filter */}
+          <aside className="lg:sticky lg:top-28 lg:self-start">
+            <p className="mb-3 hidden font-mono text-xs uppercase tracking-widest text-slate-500 lg:block">Categories</p>
+            <div
+              role="group"
+              aria-label="Filter offers by category"
+              className="-mx-5 flex gap-2 overflow-x-auto px-5 pb-2 sm:-mx-8 sm:px-8 lg:mx-0 lg:flex-col lg:gap-1.5 lg:overflow-visible lg:px-0 lg:pb-0"
+            >
+              {(["All", ...CATS] as const).map((c) => {
+                const count = c === "All" ? OFFERS.length : OFFERS.filter((o) => o.cat === c).length;
+                return (
+                  <button
+                    key={c}
+                    type="button"
+                    aria-pressed={cat === c}
+                    onClick={() => {
+                      setCat(c);
+                      setShowAll(false);
+                    }}
+                    className={`flex shrink-0 items-center justify-between gap-3 rounded-full border px-4 py-2.5 text-left text-sm font-medium transition lg:rounded-2xl ${
+                      cat === c
+                        ? "border-[#B6FF33] bg-[#B6FF33] text-[#07090E]"
+                        : "border-white/15 text-slate-300 hover:border-white/40 hover:bg-white/[0.04]"
+                    }`}
+                  >
+                    <span>{c === "All" ? "All offers" : c}</span>
+                    <span className={`font-mono text-xs ${cat === c ? "text-[#07090E]/70" : "text-slate-500"}`}>{count}</span>
+                  </button>
+                );
+              })}
+            </div>
+          </aside>
+
+          <div>
+            <motion.div layout className="grid gap-4 sm:grid-cols-2 xl:grid-cols-3">
+              <AnimatePresence mode="popLayout">
+                {visible.map((o) => (
+                  <motion.article
+                    layout
+                    key={o.name}
+                    initial={{ opacity: 0, scale: 0.94 }}
+                    animate={{ opacity: 1, scale: 1 }}
+                    exit={{ opacity: 0, scale: 0.94 }}
+                    transition={{ duration: 0.35 }}
+                    whileHover={{ y: -6 }}
+                    className="group flex flex-col rounded-3xl border border-white/10 bg-[#0E121B] p-6 transition-colors hover:border-[#B6FF33]/50"
+                  >
+                    <span className="flex h-12 w-12 items-center justify-center rounded-2xl bg-gradient-to-br from-[#2563EB] to-[#38BDF8] font-mono text-sm font-bold text-white transition group-hover:from-[#B6FF33] group-hover:to-[#B6FF33] group-hover:text-[#07090E]">
+                      {o.code}
+                    </span>
+                    <h3 className="mt-5 font-display text-xl font-semibold">{o.name}</h3>
+                    <p className="mt-2 flex-1 text-sm leading-relaxed text-slate-400">{o.desc}</p>
+                    <p className="mt-5 border-t border-white/10 pt-4 text-sm font-semibold text-[#B6FF33]">{o.outcome}</p>
+                  </motion.article>
+                ))}
+              </AnimatePresence>
+            </motion.div>
+
+            {cat === "All" && !showAll && filtered.length > 12 && (
+              <div className="mt-10 text-center">
                 <button
                   type="button"
-                  aria-expanded={isOpen}
-                  onClick={() => setOpen(isOpen ? "" : s.id)}
-                  className="flex w-full items-center gap-5 py-7 text-left"
+                  onClick={() => setShowAll(true)}
+                  className="rounded-full border border-white/20 px-7 py-3 text-sm font-semibold transition hover:border-[#B6FF33] hover:text-[#B6FF33]"
                 >
-                  <span className="font-mono text-sm text-slate-500">{s.number}</span>
-                  <span className={`flex-1 font-display text-2xl font-bold transition-colors sm:text-4xl ${isOpen ? "text-white" : "text-slate-400 hover:text-white"}`}>{s.title}</span>
-                  <motion.span animate={{ rotate: isOpen ? 45 : 0 }} className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full border border-white/15">
-                    <Plus className="h-5 w-5" aria-hidden="true" />
-                  </motion.span>
+                  Show more offers
                 </button>
-                <AnimatePresence initial={false}>
-                  {isOpen && (
-                    <motion.div initial={{ height: 0, opacity: 0 }} animate={{ height: "auto", opacity: 1 }} exit={{ height: 0, opacity: 0 }} transition={{ duration: 0.4, ease: [0.22, 1, 0.36, 1] }} className="overflow-hidden">
-                      <div className={`mb-7 grid gap-6 rounded-3xl bg-gradient-to-br ${ACCENT[s.accent]} to-transparent p-7 sm:grid-cols-2`}>
-                        <div>
-                          <p className="font-mono text-xs tracking-widest text-[#B6FF33]">{s.metricTag}</p>
-                          <p className="mt-3 text-lg text-slate-200">{s.description}</p>
-                          <Link href="/contact" className="mt-6 inline-flex items-center gap-2 rounded-full bg-white px-5 py-2.5 text-sm font-semibold text-[#07090E] hover:bg-[#B6FF33]">
-                            Start a project <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
-                          </Link>
-                        </div>
-                        <ul className="space-y-3">
-                          {s.deliverables.map((d, i) => (
-                            <motion.li key={d} initial={{ opacity: 0, x: 20 }} animate={{ opacity: 1, x: 0 }} transition={{ delay: 0.1 + i * 0.08 }} className="flex items-center gap-3 rounded-xl bg-black/30 px-4 py-3">
-                              <Check className="h-4 w-4 text-[#B6FF33]" aria-hidden="true" /> {d}
-                            </motion.li>
-                          ))}
-                        </ul>
-                      </div>
-                    </motion.div>
-                  )}
-                </AnimatePresence>
               </div>
-            );
-          })}
+            )}
+          </div>
         </div>
       </section>
 
-      {/* Process */}
-      <section className="border-t border-white/10 bg-[#0A0D14] py-20">
+      {/* 3. Where to start */}
+      <section className="border-y border-white/10 bg-[#0A0D14] py-20">
         <div className="mx-auto max-w-7xl px-5 sm:px-8">
-          <Reveal><h2 className="font-display text-4xl font-bold sm:text-5xl">How we work</h2></Reveal>
-          <div className="mt-10 grid gap-5 md:grid-cols-2 lg:grid-cols-4">
-            {PROCESS_STEPS.slice(0, 4).map((p, i) => (
-              <Reveal key={p.step} delay={i * 0.08}>
-                <motion.div whileHover={{ y: -6 }} className="h-full rounded-3xl border border-white/10 bg-[#0E121B] p-7 transition-colors hover:border-[#B6FF33]/50">
-                  <span className="font-display text-5xl font-extrabold text-white/10">{p.step}</span>
-                  <h3 className="mt-3 font-display text-xl font-semibold">{p.title}</h3>
-                  <p className="mt-2 text-sm leading-relaxed text-slate-400">{p.summary}</p>
-                </motion.div>
+          <Reveal>
+            <h2 className="font-display text-4xl font-bold sm:text-6xl">Where to start</h2>
+            <p className="mt-3 text-lg text-slate-300">Buy the one that fixes your worst number.</p>
+          </Reveal>
+
+          <div className="mt-10 grid gap-8 lg:grid-cols-2">
+            <div role="radiogroup" aria-label="Pick the sentence that sounds most like you" className="space-y-3">
+              {PAINS.map((p, i) => (
+                <button
+                  key={p.q}
+                  type="button"
+                  role="radio"
+                  aria-checked={pain === i}
+                  onClick={() => setPain(i)}
+                  className={`flex w-full items-start gap-5 rounded-2xl border p-5 text-left transition ${
+                    pain === i ? "border-[#B6FF33] bg-[#B6FF33]/10" : "border-white/10 hover:border-white/30"
+                  }`}
+                >
+                  <span className="font-mono text-sm text-[#B6FF33]">0{i + 1}</span>
+                  <span>
+                    <span className="block font-display text-xl font-semibold">&ldquo;{p.q}&rdquo;</span>
+                    <span className="mt-1 block text-sm text-slate-400">{p.d}</span>
+                  </span>
+                </button>
+              ))}
+            </div>
+
+            <AnimatePresence mode="wait">
+              <motion.div
+                key={pain}
+                initial={{ opacity: 0, x: 24 }}
+                animate={{ opacity: 1, x: 0 }}
+                exit={{ opacity: 0, x: -24 }}
+                transition={{ duration: 0.3 }}
+                className="rounded-3xl border border-white/10 bg-gradient-to-br from-[#2563EB]/25 via-[#0E121B] to-[#0E121B] p-8"
+              >
+                <p className="font-mono text-xs uppercase tracking-widest text-[#B6FF33]">Start here</p>
+                <h3 className="mt-3 font-display text-3xl font-bold">{rec.pick}</h3>
+                <ul className="mt-5 flex flex-wrap gap-2">
+                  {rec.items.map((it) => (
+                    <li key={it} className="rounded-full bg-white/10 px-4 py-1.5 text-sm">
+                      {it}
+                    </li>
+                  ))}
+                </ul>
+                <p className="mt-5 leading-relaxed text-slate-300">{rec.text}</p>
+                <Link href="/contact" className="mt-7 inline-flex items-center gap-2 rounded-full bg-[#B6FF33] px-6 py-3 font-semibold text-[#07090E] transition hover:bg-[#c8ff61]">
+                  Talk to us about this <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
+                </Link>
+                <p className="mt-4 text-xs text-slate-500">{rec.live} · no tool lock-in</p>
+              </motion.div>
+            </AnimatePresence>
+          </div>
+
+          <div className="mt-14 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+            {TRUST.map((t, i) => (
+              <Reveal key={t.t} delay={i * 0.07}>
+                <div className="h-full rounded-2xl border border-white/10 p-6">
+                  <t.i className="h-6 w-6 text-[#B6FF33]" aria-hidden="true" />
+                  <h3 className="mt-4 font-display text-lg font-semibold">{t.t}</h3>
+                  <p className="mt-1 text-sm text-slate-400">{t.d}</p>
+                </div>
               </Reveal>
             ))}
           </div>
         </div>
+      </section>
+
+      {/* 4. Closing CTA */}
+      <section className="px-5 py-24 text-center sm:px-8">
+        <Reveal>
+          <h2 className="mx-auto max-w-3xl font-display text-4xl font-extrabold sm:text-6xl">
+            Ready to see VeltrixTech <span className="p-shimmer-text">in action?</span>
+          </h2>
+          <Link href="/contact" className="mt-9 inline-flex items-center gap-2 rounded-full bg-[#B6FF33] px-8 py-4 font-semibold text-[#07090E] transition hover:bg-[#c8ff61]">
+            Book a demo <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
+          </Link>
+        </Reveal>
       </section>
     </>
   );

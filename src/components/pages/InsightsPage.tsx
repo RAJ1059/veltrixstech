@@ -2,7 +2,7 @@
 
 import Image from "next/image";
 import { useState } from "react";
-import { AnimatePresence, motion } from "framer-motion";
+import { AnimatePresence, motion } from "motion/react";
 import { ChevronDown, Clock } from "lucide-react";
 import { INSIGHTS } from "@/data/site-data";
 import { Reveal } from "../MotionPrimitives";

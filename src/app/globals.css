@@ -476,6 +476,8 @@ footer a[aria-label]:not([aria-label*="home"]):hover {
 }
 @media (prefers-reduced-motion: no-preference) {
   .nav-in { animation: v8-nav-in 0.6s cubic-bezier(0.22, 1, 0.36, 1) 0.1s backwards; }
+}
+
 /* ---------- Inner-page animations ---------- */
 @keyframes p-aurora {
   0%, 100% { transform: translate3d(0, 0, 0) scale(1); }

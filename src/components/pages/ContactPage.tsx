@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { AnimatePresence, motion } from "framer-motion";
+import { AnimatePresence, motion } from "motion/react";
 import { Mail, MapPin, Phone, Plus } from "lucide-react";
 import { SERVICES } from "@/data/site-data";
 import { ContactCtaSection } from "../ContactCtaSection";
