@@ -5,6 +5,7 @@ import Link from "next/link";
 import { ArrowUpRight, Globe, Mail, Phone, X } from "lucide-react";
 import { NAV_ITEMS, SERVICES } from "@/data/site-data";
 import { BrandLogo } from "./BrandLogo";
+import { FooterWordmark } from "./FooterWordmark";
 
 interface FooterProps {
   onSelectService?: (serviceTitle: string) => void;
@@ -163,8 +164,10 @@ export function Footer({ onSelectService }: FooterProps) {
           </div>
         </div>
 
+        <FooterWordmark />
+
         {/* Bottom Legal Bar */}
-        <div className="mt-14 flex flex-col items-start justify-between gap-4 border-t border-white/10 pt-8 text-xs text-slate-500 sm:flex-row sm:items-center">
+        <div className="mt-6 flex flex-col items-start justify-between gap-4 border-t border-white/10 pt-8 text-xs text-slate-500 sm:flex-row sm:items-center">
           <p>© 2026 VeltrixsTech. All rights reserved.</p>
           <div className="flex flex-wrap items-center gap-5">
             <button

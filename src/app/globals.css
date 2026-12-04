@@ -517,3 +517,15 @@ footer a[aria-label]:not([aria-label*="home"]):hover {
   .p-aurora, .p-aurora-slow, .p-spin-slow, .p-spin-rev, .p-bob,
   .p-ticker, .p-pulse-ring, .p-shimmer-text { animation: none; }
 }
+
+/* ---------- Footer wordmark letter-swap ---------- */
+@keyframes fw-wave {
+  0%, 72%, 100% { transform: translateY(0); }
+  80%, 92% { transform: translateY(-100%); }
+}
+.fw-roll { transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1); }
+.fw-letter:hover .fw-roll { transform: translateY(-100%); }
+@media (prefers-reduced-motion: no-preference) {
+  .fw-roll { animation: fw-wave 7s ease-in-out var(--fw-d, 0s) infinite; }
+  .fw-letter:hover .fw-roll { animation-play-state: paused; }
+}
