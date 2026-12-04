@@ -13,12 +13,15 @@ import {
 import { MagneticButton } from "./MagneticButton";
 import { NeuralField } from "./NeuralField";
 import { SplitWords } from "./TextEffects";
+import { useIdleReady } from "@/lib/useIdleReady";
 
 // three.js is heavy: load it after first paint, never on the server.
 const HeroScene = dynamic(() => import("./HeroScene"), { ssr: false });
 
 export function Hero() {
   const prefersReduced = useReducedMotion();
+  // 3D scene mounts after load + idle so it never delays first paint.
+  const sceneReady = useIdleReady(400);
 
   return (
     <section
@@ -44,18 +47,16 @@ export function Hero() {
         <div className="grid items-center gap-12 lg:grid-cols-12 lg:gap-10">
           {/* Left Editorial Column */}
           <div className="lg:col-span-6">
-            <motion.div
-              initial={prefersReduced ? false : { opacity: 0, y: 14 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.45 }}
-              className="inline-flex items-center gap-2.5 rounded-full border border-white/12 bg-white/[0.04] px-3.5 py-1.5 text-xs font-mono uppercase tracking-[0.16em] text-slate-200"
+            <div
+              style={{ "--d": "0s" } as React.CSSProperties}
+              className="hero-in inline-flex items-center gap-2.5 rounded-full border border-white/12 bg-white/[0.04] px-3.5 py-1.5 text-xs font-mono uppercase tracking-[0.16em] text-slate-200"
             >
               <span
                 aria-hidden="true"
                 className="h-2 w-2 rounded-full bg-[#B6FF33] shadow-[0_0_10px_#B6FF33]"
               />
               <span>VeltrixsTech — Engineering Innovation</span>
-            </motion.div>
+            </div>
 
             <h1 className="mt-6 font-display text-4xl font-extrabold leading-[1.03] tracking-[-0.035em] text-white sm:text-5xl lg:text-[3.65rem]">
               <SplitWords text="WE BUILD DIGITAL EXPERIENCES THAT DRIVE" delay={0.1} />{" "}
@@ -64,21 +65,17 @@ export function Hero() {
               </span>
             </h1>
 
-            <motion.p
-              initial={prefersReduced ? false : { opacity: 0, y: 18 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.55, delay: 0.16 }}
-              className="mt-6 max-w-xl text-base leading-relaxed text-slate-300 sm:text-lg"
+            <p
+              style={{ "--d": "0.35s" } as React.CSSProperties}
+              className="hero-in mt-6 max-w-xl text-base leading-relaxed text-slate-300 sm:text-lg"
             >
               From powerful branding to performance marketing, we help ambitious
               businesses turn attention into measurable results.
-            </motion.p>
+            </p>
 
-            <motion.div
-              initial={prefersReduced ? false : { opacity: 0, y: 18 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.55, delay: 0.24 }}
-              className="mt-9 flex flex-wrap items-center gap-4"
+            <div
+              style={{ "--d": "0.5s" } as React.CSSProperties}
+              className="hero-in mt-9 flex flex-wrap items-center gap-4"
             >
               <MagneticButton
                 href="#contact"
@@ -101,14 +98,12 @@ export function Hero() {
                   aria-hidden="true"
                 />
               </a>
-            </motion.div>
+            </div>
 
             {/* Architectural discipline strip */}
-            <motion.div
-              initial={prefersReduced ? false : { opacity: 0 }}
-              animate={{ opacity: 1 }}
-              transition={{ duration: 0.6, delay: 0.34 }}
-              className="mt-12 grid grid-cols-3 gap-4 border-t border-white/10 pt-7"
+            <div
+              style={{ "--d": "0.7s" } as React.CSSProperties}
+              className="hero-in mt-12 grid grid-cols-3 gap-4 border-t border-white/10 pt-7"
             >
               <div>
                 <p className="font-mono text-xs uppercase tracking-wider text-slate-400">
@@ -134,7 +129,7 @@ export function Hero() {
                   Paid &amp; SEO Scale
                 </p>
               </div>
-            </motion.div>
+            </div>
           </div>
 
           {/* Right: live 3D AI core */}
@@ -155,7 +150,16 @@ export function Hero() {
                 className="pointer-events-none absolute inset-[12%] rounded-full bg-[radial-gradient(circle,rgba(37,99,235,0.35),rgba(56,189,248,0.12)_45%,transparent_70%)] blur-2xl"
               />
               <div className="absolute inset-0 [mask-image:radial-gradient(ellipse_62%_62%_at_50%_50%,#000_60%,transparent_100%)]">
-                <HeroScene />
+                {sceneReady && (
+                  <motion.div
+                    initial={{ opacity: 0 }}
+                    animate={{ opacity: 1 }}
+                    transition={{ duration: 1.2 }}
+                    className="absolute inset-0"
+                  >
+                    <HeroScene />
+                  </motion.div>
+                )}
               </div>
 
               <motion.div

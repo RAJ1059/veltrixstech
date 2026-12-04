@@ -4,6 +4,7 @@ import React, { useState } from "react";
 import dynamic from "next/dynamic";
 import { SERVICES } from "@/data/site-data";
 import { Preloader } from "./Preloader";
+import { useIdleReady } from "@/lib/useIdleReady";
 import { PageEffects } from "./PageEffects";
 import { Navbar } from "./Navbar";
 import { Hero } from "./Hero";
@@ -25,6 +26,7 @@ import { WhatsAppChatbot } from "./WhatsAppChatbot";
 const AnimationSystem = dynamic(() => import("./AnimationSystem"), { ssr: false });
 
 export function HomeExperience() {
+  const animationsReady = useIdleReady(300);
   const [selectedService, setSelectedService] = useState<string>(
     SERVICES[0].title
   );
@@ -33,7 +35,7 @@ export function HomeExperience() {
     <>
       <Preloader />
       <PageEffects />
-      <AnimationSystem />
+      {animationsReady && <AnimationSystem />}
       <Navbar />
       <main id="main-content" tabIndex={-1} className="flex-1 outline-none">
         <Hero />

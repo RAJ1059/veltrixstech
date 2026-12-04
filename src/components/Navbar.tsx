@@ -74,11 +74,8 @@ export function Navbar() {
   };
 
   return (
-    <motion.header
-      initial={{ y: -72, opacity: 0 }}
-      animate={{ y: 0, opacity: 1 }}
-      transition={{ duration: 0.8, delay: 0.9, ease: [0.22, 1, 0.36, 1] }}
-      className={`sticky top-0 z-50 w-full transition-[background-color,border-color,padding] duration-300 ${
+    <header
+      className={`nav-in sticky top-0 z-50 w-full transition-[background-color,border-color,padding] duration-300 ${
         scrolled
           ? "bg-[#07090E]/88 backdrop-blur-xl border-b border-white/10 py-3"
           : "bg-[#07090E]/70 backdrop-blur-md border-b border-white/[0.06] py-4"
@@ -231,6 +228,6 @@ export function Navbar() {
           </div>
         </div>
       </dialog>
-    </motion.header>
+    </header>
   );
 }

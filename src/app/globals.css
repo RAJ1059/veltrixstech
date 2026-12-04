@@ -455,3 +455,25 @@ footer a[aria-label]:not([aria-label*="home"]):hover {
   .sv-draw { stroke-dasharray: none; }
   .sv-write { width: var(--w); }
 }
+
+/* ---------- First-paint entrance animations (CSS-only, no hydration wait) ---------- */
+@keyframes v8-hero-in {
+  from { opacity: 0; transform: translateY(18px); }
+  to { opacity: 1; transform: none; }
+}
+@keyframes v8-word-in {
+  from { opacity: 0; transform: translateY(110%); filter: blur(8px); }
+  to { opacity: 1; transform: none; filter: blur(0); }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .hero-in { animation: v8-hero-in 0.6s cubic-bezier(0.22, 1, 0.36, 1) var(--d, 0s) backwards; }
+  .sw-word { animation: v8-word-in 0.7s cubic-bezier(0.22, 1, 0.36, 1) var(--d, 0s) backwards; }
+}
+
+@keyframes v8-nav-in {
+  from { opacity: 0; transform: translateY(-24px); }
+  to { opacity: 1; transform: none; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .nav-in { animation: v8-nav-in 0.6s cubic-bezier(0.22, 1, 0.36, 1) 0.1s backwards; }
+}

@@ -1,6 +1,8 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import { Plus_Jakarta_Sans, Manrope, JetBrains_Mono } from "next/font/google";
 import "./globals.css";
+import { JsonLd } from "@/components/JsonLd";
+import { SITE_DESCRIPTION, SITE_NAME, SITE_TITLE, SITE_URL } from "@/lib/seo";
 
 const plusJakarta = Plus_Jakarta_Sans({
   variable: "--font-display",
@@ -24,25 +26,49 @@ const jetbrainsMono = JetBrains_Mono({
 });
 
 export const metadata: Metadata = {
-  metadataBase: new URL("https://www.veltrixstech.com"),
-  title: "VeltrixsTech | Engineering Innovation. Empowering Tomorrow.",
-  description:
-    "From powerful branding to performance marketing, VeltrixsTech combines strategy, creativity, technology, and data to turn attention into measurable digital growth.",
+  metadataBase: new URL(SITE_URL),
+  title: { default: SITE_TITLE, template: `%s | ${SITE_NAME}` },
+  description: SITE_DESCRIPTION,
+  applicationName: SITE_NAME,
   keywords: [
     "VeltrixsTech",
     "digital marketing agency",
+    "SEO services",
     "performance marketing",
-    "brand strategy",
-    "SEO",
+    "social media marketing",
     "web design and development",
+    "branding and creative design",
+    "content marketing",
     "AI marketing automation",
+    "PPC and paid ads",
   ],
-  openGraph: {
-    title: "VeltrixsTech | Digital Experiences That Drive Growth",
-    description:
-      "Engineering Innovation. Empowering Tomorrow. Strategy, creative excellence, technology, and performance marketing built for ambitious brands.",
-    type: "website",
+  authors: [{ name: SITE_NAME, url: SITE_URL }],
+  creator: SITE_NAME,
+  publisher: SITE_NAME,
+  category: "Digital marketing",
+  alternates: { canonical: "/" },
+  robots: {
+    index: true,
+    follow: true,
+    googleBot: { index: true, follow: true, "max-image-preview": "large", "max-snippet": -1, "max-video-preview": -1 },
   },
+  openGraph: {
+    type: "website",
+    url: SITE_URL,
+    siteName: SITE_NAME,
+    locale: "en_US",
+    title: SITE_TITLE,
+    description: SITE_DESCRIPTION,
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: SITE_TITLE,
+    description: SITE_DESCRIPTION,
+  },
+};
+
+export const viewport: Viewport = {
+  themeColor: "#07090E",
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
@@ -52,6 +78,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       className={`${plusJakarta.variable} ${manrope.variable} ${jetbrainsMono.variable} h-full antialiased`}
     >
       <body className="min-h-full flex flex-col bg-[#07090E] text-[#F4F6FA] font-sans selection:bg-[#B6FF33] selection:text-[#07090E]">
+        <JsonLd />
         {children}
       </body>
     </html>

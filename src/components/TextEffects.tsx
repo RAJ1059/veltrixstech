@@ -3,7 +3,10 @@
 import React, { useEffect, useState } from "react";
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 
-/** Word-by-word blur/slide-up reveal. Splits on spaces; keeps accessible text via aria-label. */
+/**
+ * Word-by-word blur/slide-up reveal, done in pure CSS so it plays on first paint
+ * (no JavaScript / hydration needed) — important for Largest Contentful Paint.
+ */
 export function SplitWords({
   text,
   className = "",
@@ -15,21 +18,18 @@ export function SplitWords({
   delay?: number;
   stagger?: number;
 }) {
-  const reduced = useReducedMotion();
   const words = text.split(" ");
   return (
     <span aria-label={text} className={className}>
       {words.map((word, i) => (
         <span key={i} aria-hidden="true" className="inline-block overflow-hidden pb-[0.12em] align-bottom">
-          <motion.span
-            className="inline-block"
-            initial={reduced ? false : { y: "110%", opacity: 0, filter: "blur(8px)" }}
-            animate={{ y: 0, opacity: 1, filter: "blur(0px)" }}
-            transition={{ duration: 0.7, delay: delay + i * stagger, ease: [0.22, 1, 0.36, 1] }}
+          <span
+            className="sw-word inline-block"
+            style={{ "--d": `${delay + i * stagger}s` } as React.CSSProperties}
           >
             {word}
-            {i < words.length - 1 ? " " : ""}
-          </motion.span>
+            {i < words.length - 1 ? "\u00A0" : ""}
+          </span>
         </span>
       ))}
     </span>
