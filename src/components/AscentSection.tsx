@@ -100,7 +100,6 @@ export function AscentSection() {
 
   const barScale = useTransform(scrollYProgress, [0, 0.05, 0.95, 1], [0, 1, 1, 0]);
   const hintOpacity = useTransform(scrollYProgress, [0, 0.04], [1, 0]);
-  const railFill = useTransform(scrollYProgress, [0, 1], ["0%", "100%"]);
 
   return (
     <section
@@ -148,14 +147,9 @@ export function AscentSection() {
                 ))}
               </div>
 
-              {/* rail + hint */}
+              {/* scroll hint */}
               <div className="flex items-center gap-5">
-                <div className="relative h-px flex-1 bg-white/15">
-                  <motion.div style={{ width: railFill }} className="absolute inset-y-0 left-0 h-px bg-gradient-to-r from-[#38BDF8] to-[#B6FF33]" />
-                  {PROCESS_STEPS.map((s, i) => (
-                    <span key={s.step} className="absolute -top-1 h-2 w-px bg-white/40" style={{ left: `${((i + 0.5) / STAGES) * 100}%` }} />
-                  ))}
-                </div>
+                <div className="flex-1" />
                 <motion.span style={{ opacity: hintOpacity }} className="font-mono text-[11px] uppercase tracking-[0.2em] text-slate-300">
                   Scroll to climb ↓
                 </motion.span>

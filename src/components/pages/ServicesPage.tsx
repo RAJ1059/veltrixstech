@@ -1,11 +1,12 @@
 "use client";
 
 import Link from "next/link";
-import { useMemo, useState } from "react";
+import React, { useMemo, useState } from "react";
 import { AnimatePresence, motion } from "motion/react";
 import { ArrowDown, ArrowUpRight, Eye, RefreshCcw, ShieldCheck, Unplug } from "lucide-react";
 import { AnimatedCounter, Reveal } from "../MotionPrimitives";
 import { Ticker } from "./Ticker";
+import { GrowthLoopSection, ImpactSection, ServicesFaq, StackSection } from "./ServicesExtras";
 
 type Cat = "Strategy & Brand" | "SEO & Content" | "Social & Community" | "Paid Media" | "Web & Product" | "AI Automation" | "Analytics & Ops";
 
@@ -45,6 +46,49 @@ const OFFERS: Offer[] = [
   { code: "TS", name: "Tracking Setup", desc: "Clean tags, events and consent for trustworthy data.", outcome: "Data accuracy above 95%", cat: "Analytics & Ops" },
   { code: "RV", name: "Revenue Ops Review", desc: "Quarterly audit of tools, process and handoffs.", outcome: "Lead leakage down 30%", cat: "Analytics & Ops" },
 ];
+
+const INTENT: Record<Cat, string> = {
+  "Strategy & Brand": "Stand out",
+  "SEO & Content": "Get found",
+  "Social & Community": "Build an audience",
+  "Paid Media": "Scale demand",
+  "Web & Product": "Convert visitors",
+  "AI Automation": "Respond instantly",
+  "Analytics & Ops": "Prove ROI",
+};
+
+const METRIC: Record<string, [string, string]> = {
+  "Positioning Sprint": ["2–3×", "Message clarity"],
+  "Brand System": ["40%", "Faster creative output"],
+  "Go-To-Market Map": ["30%", "Shorter time to launch"],
+  "Technical Audit": ["35–80%", "More organic traffic"],
+  "Intent Mapper": ["2×", "High-intent visits"],
+  "Authority Content": ["Top 10", "Rankings in 90 days"],
+  "Link Builder": ["60%", "More referring domains"],
+  "Editorial System": ["3×", "Engagement"],
+  "Creator Partnerships": ["−45%", "Lower CPM"],
+  "Community Loop": ["50%", "More repeat engagement"],
+  "Search Campaigns": ["−30–50%", "Cost per lead"],
+  "Paid Social Studio": ["1.8×", "Return on ad spend"],
+  "Retargeting Engine": ["25%", "Higher conversion rate"],
+  "Website Design": ["<1s", "Page load time"],
+  "Landing Lab": ["20–40%", "Conversion lift"],
+  "CRO Sprint": ["18%", "More revenue per visit"],
+  "Chat Concierge": ["<60s", "First response time"],
+  "Follow-up Flows": ["90%+", "Contact rate, up from 18%"],
+  "Lead Scorer": ["25%", "Shorter sales cycle"],
+  "Content Workflow": ["20h+", "Saved every week"],
+  "Growth Dashboard": ["80%", "Less time on reporting"],
+  "Attribution Model": ["15–25%", "Wasted spend cut"],
+  "Tracking Setup": ["95%+", "Data accuracy"],
+  "Revenue Ops Review": ["30%", "Less lead leakage"],
+};
+
+function spot(e: React.PointerEvent<HTMLElement>) {
+  const r = e.currentTarget.getBoundingClientRect();
+  e.currentTarget.style.setProperty("--mx", `${e.clientX - r.left}px`);
+  e.currentTarget.style.setProperty("--my", `${e.clientY - r.top}px`);
+}
 
 const STATS = [
   { v: 24, s: "", l: "Offers", p: "" },
@@ -130,33 +174,42 @@ export function ServicesPage() {
         </Reveal>
 
         <div className="mt-10 grid gap-8 lg:grid-cols-[250px_1fr]">
-          {/* Left sidebar filter */}
+          {/* Left sidebar: intent-led filter */}
           <aside className="lg:sticky lg:top-28 lg:self-start">
-            <p className="mb-3 hidden font-mono text-xs uppercase tracking-widest text-slate-500 lg:block">Categories</p>
+            <p className="mb-3 hidden font-mono text-xs uppercase tracking-widest text-slate-500 lg:block">
+              <span className="text-[#B6FF33]">&gt;</span> I want to…
+            </p>
             <div
               role="group"
-              aria-label="Filter offers by category"
+              aria-label="Filter offers by what you want to achieve"
               className="-mx-5 flex gap-2 overflow-x-auto px-5 pb-2 sm:-mx-8 sm:px-8 lg:mx-0 lg:flex-col lg:gap-1.5 lg:overflow-visible lg:px-0 lg:pb-0"
             >
               {(["All", ...CATS] as const).map((c) => {
                 const count = c === "All" ? OFFERS.length : OFFERS.filter((o) => o.cat === c).length;
+                const on = cat === c;
                 return (
                   <button
                     key={c}
                     type="button"
-                    aria-pressed={cat === c}
+                    aria-pressed={on}
                     onClick={() => {
                       setCat(c);
                       setShowAll(false);
                     }}
-                    className={`flex shrink-0 items-center justify-between gap-3 rounded-full border px-4 py-2.5 text-left text-sm font-medium transition lg:rounded-2xl ${
-                      cat === c
-                        ? "border-[#B6FF33] bg-[#B6FF33] text-[#07090E]"
-                        : "border-white/15 text-slate-300 hover:border-white/40 hover:bg-white/[0.04]"
+                    className={`group relative flex shrink-0 items-center gap-3 overflow-hidden rounded-xl border px-4 py-3 text-left transition ${
+                      on
+                        ? "border-[#B6FF33]/60 bg-[#B6FF33]/10"
+                        : "border-white/10 hover:border-white/30 hover:bg-white/[0.04]"
                     }`}
                   >
-                    <span>{c === "All" ? "All offers" : c}</span>
-                    <span className={`font-mono text-xs ${cat === c ? "text-[#07090E]/70" : "text-slate-500"}`}>{count}</span>
+                    <span className={`absolute inset-y-2 left-0 w-0.5 rounded-full transition ${on ? "bg-[#B6FF33]" : "bg-transparent group-hover:bg-white/30"}`} />
+                    <span className="min-w-0 flex-1">
+                      <span className={`block text-sm font-semibold ${on ? "text-white" : "text-slate-200"}`}>
+                        {c === "All" ? "See everything" : INTENT[c]}
+                      </span>
+                      <span className="block font-mono text-[11px] text-slate-500">{c === "All" ? "All disciplines" : c}</span>
+                    </span>
+                    <span className={`font-mono text-xs ${on ? "text-[#B6FF33]" : "text-slate-500"}`}>{String(count).padStart(2, "0")}</span>
                   </button>
                 );
               })}
@@ -166,25 +219,58 @@ export function ServicesPage() {
           <div>
             <motion.div layout className="grid gap-4 sm:grid-cols-2 xl:grid-cols-3">
               <AnimatePresence mode="popLayout">
-                {visible.map((o) => (
-                  <motion.article
-                    layout
-                    key={o.name}
-                    initial={{ opacity: 0, scale: 0.94 }}
-                    animate={{ opacity: 1, scale: 1 }}
-                    exit={{ opacity: 0, scale: 0.94 }}
-                    transition={{ duration: 0.35 }}
-                    whileHover={{ y: -6 }}
-                    className="group flex flex-col rounded-3xl border border-white/10 bg-[#0E121B] p-6 transition-colors hover:border-[#B6FF33]/50"
-                  >
-                    <span className="flex h-12 w-12 items-center justify-center rounded-2xl bg-gradient-to-br from-[#2563EB] to-[#38BDF8] font-mono text-sm font-bold text-white transition group-hover:from-[#B6FF33] group-hover:to-[#B6FF33] group-hover:text-[#07090E]">
-                      {o.code}
-                    </span>
-                    <h3 className="mt-5 font-display text-xl font-semibold">{o.name}</h3>
-                    <p className="mt-2 flex-1 text-sm leading-relaxed text-slate-400">{o.desc}</p>
-                    <p className="mt-5 border-t border-white/10 pt-4 text-sm font-semibold text-[#B6FF33]">{o.outcome}</p>
-                  </motion.article>
-                ))}
+                {visible.map((o) => {
+                  const [metric, label] = METRIC[o.name] ?? [o.outcome, ""];
+                  return (
+                    <motion.article
+                      layout
+                      key={o.name}
+                      initial={{ opacity: 0, scale: 0.94 }}
+                      animate={{ opacity: 1, scale: 1 }}
+                      exit={{ opacity: 0, scale: 0.94 }}
+                      transition={{ duration: 0.35 }}
+                      onPointerMove={spot}
+                      className="group relative flex flex-col overflow-hidden rounded-2xl border border-white/10 bg-[#0A0D14] p-5 transition-colors duration-300 hover:border-[#B6FF33]/40"
+                    >
+                      {/* tech grid + cursor spotlight */}
+                      <div aria-hidden="true" className="bg-tech-grid-dark pointer-events-none absolute inset-0 opacity-40 [mask-image:linear-gradient(to_bottom,black,transparent_70%)]" />
+                      <div
+                        aria-hidden="true"
+                        className="pointer-events-none absolute inset-0 opacity-0 transition-opacity duration-300 group-hover:opacity-100"
+                        style={{ background: "radial-gradient(260px circle at var(--mx,50%) var(--my,0%), rgba(182,255,51,0.14), transparent 70%)" }}
+                      />
+
+                      <div className="relative flex items-center justify-between">
+                        <span className="rounded-md border border-white/15 bg-white/[0.04] px-2 py-1 font-mono text-[11px] font-bold tracking-wider text-[#38BDF8]">
+                          {o.code}
+                        </span>
+                        <span className="flex items-center gap-1.5 rounded-full border border-white/10 px-2.5 py-1 font-mono text-[10px] uppercase tracking-wider text-slate-300">
+                          <span className="h-1.5 w-1.5 rounded-full bg-[#B6FF33] shadow-[0_0_8px_#B6FF33]" />
+                          {INTENT[o.cat]}
+                        </span>
+                      </div>
+
+                      <div className="relative mt-6">
+                        <p className="bg-gradient-to-r from-[#B6FF33] to-[#38BDF8] bg-clip-text font-display text-5xl font-extrabold leading-none tracking-tight text-transparent">
+                          {metric}
+                        </p>
+                        <p className="mt-1.5 font-mono text-xs text-slate-400">{label}</p>
+                      </div>
+
+                      <h3 className="relative mt-6 font-display text-lg font-semibold">{o.name}</h3>
+                      <p className="relative mt-1.5 flex-1 text-sm leading-relaxed text-slate-400">{o.desc}</p>
+
+                      <Link
+                        href="/contact"
+                        className="relative mt-5 flex items-center justify-between border-t border-white/10 pt-4 text-sm font-semibold text-slate-300 transition-colors group-hover:text-[#B6FF33]"
+                      >
+                        Start with this
+                        <ArrowUpRight className="h-4 w-4 transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5" aria-hidden="true" />
+                      </Link>
+                      <span aria-hidden="true" className="absolute bottom-0 left-0 h-0.5 w-0 bg-gradient-to-r from-[#B6FF33] to-[#38BDF8] transition-all duration-500 group-hover:w-full" />
+                    </motion.article>
+                  );
+                })}
               </AnimatePresence>
             </motion.div>
 
@@ -202,6 +288,8 @@ export function ServicesPage() {
           </div>
         </div>
       </section>
+
+      <GrowthLoopSection />
 
       {/* 3. Where to start */}
       <section className="border-y border-white/10 bg-[#0A0D14] py-20">
@@ -273,6 +361,10 @@ export function ServicesPage() {
           </div>
         </div>
       </section>
+
+      <StackSection />
+      <ImpactSection />
+      <ServicesFaq />
 
       {/* 4. Closing CTA */}
       <section className="px-5 py-24 text-center sm:px-8">

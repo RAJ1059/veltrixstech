@@ -529,3 +529,7 @@ footer a[aria-label]:not([aria-label*="home"]):hover {
   .fw-roll { animation: fw-wave 7s ease-in-out var(--fw-d, 0s) infinite; }
   .fw-letter:hover .fw-roll { animation-play-state: paused; }
 }
+
+@keyframes p-ticker-rev { from { transform: translateX(-50%); } to { transform: translateX(0); } }
+.p-ticker-rev { animation: p-ticker-rev 36s linear infinite; width: max-content; }
+@media (prefers-reduced-motion: reduce) { .p-ticker-rev { animation: none; } }
