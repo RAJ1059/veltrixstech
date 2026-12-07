@@ -533,3 +533,6 @@ footer a[aria-label]:not([aria-label*="home"]):hover {
 @keyframes p-ticker-rev { from { transform: translateX(-50%); } to { transform: translateX(0); } }
 .p-ticker-rev { animation: p-ticker-rev 36s linear infinite; width: max-content; }
 @media (prefers-reduced-motion: reduce) { .p-ticker-rev { animation: none; } }
+
+/* gradient text is painted by background-clip: leave room so descenders (g, y, p) are not cut off */
+.p-shimmer-text { padding-bottom: 0.14em; }

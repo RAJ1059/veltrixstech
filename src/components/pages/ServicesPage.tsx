@@ -173,9 +173,9 @@ export function ServicesPage() {
           </p>
         </Reveal>
 
-        <div className="mt-10 grid gap-8 lg:grid-cols-[250px_1fr]">
+        <div className="mt-10 grid grid-cols-1 gap-8 lg:grid-cols-[250px_minmax(0,1fr)]">
           {/* Left sidebar: intent-led filter */}
-          <aside className="lg:sticky lg:top-28 lg:self-start">
+          <aside className="min-w-0 lg:sticky lg:top-28 lg:self-start">
             <p className="mb-3 hidden font-mono text-xs uppercase tracking-widest text-slate-500 lg:block">
               <span className="text-[#B6FF33]">&gt;</span> I want to…
             </p>
@@ -216,7 +216,7 @@ export function ServicesPage() {
             </div>
           </aside>
 
-          <div>
+          <div className="min-w-0">
             <motion.div layout className="grid gap-4 sm:grid-cols-2 xl:grid-cols-3">
               <AnimatePresence mode="popLayout">
                 {visible.map((o) => {

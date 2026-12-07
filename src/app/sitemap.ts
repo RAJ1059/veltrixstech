@@ -1,7 +1,11 @@
 import type { MetadataRoute } from "next";
-import { SITE_URL } from "@/lib/seo";
+import { SEO_PAGES, absoluteUrl } from "@/lib/seo";
 
-// Add new public pages here (service pages, articles…) as they are created.
+// Every public page comes from SEO_PAGES (src/lib/seo.ts). Add new pages there.
 export default function sitemap(): MetadataRoute.Sitemap {
-  return [{ url: SITE_URL, changeFrequency: "weekly", priority: 1 }];
+  return SEO_PAGES.map((p) => ({
+    url: absoluteUrl(p.path),
+    changeFrequency: p.changeFrequency,
+    priority: p.priority,
+  }));
 }

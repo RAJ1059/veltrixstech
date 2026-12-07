@@ -6,13 +6,8 @@ import { Mail, MapPin, Phone, Plus } from "lucide-react";
 import { SERVICES } from "@/data/site-data";
 import { ContactCtaSection } from "../ContactCtaSection";
 import { Reveal } from "../MotionPrimitives";
+import { CONTACT_FAQ } from "@/data/faq";
 
-const FAQ = [
-  { q: "How quickly can we start?", a: "Most projects kick off within two weeks of a discovery call." },
-  { q: "Do you work with early-stage startups?", a: "Yes — we tailor sprints and budgets to your stage and goals." },
-  { q: "What does a typical engagement look like?", a: "A discovery sprint, a strategy roadmap, then monthly execution with weekly reporting." },
-  { q: "Can we hire you for a single service?", a: "Absolutely. Many clients begin with SEO, web or paid media and expand." },
-];
 
 export function ContactPage() {
   const [service, setService] = useState<string>(SERVICES[0].title);
@@ -57,7 +52,7 @@ export function ContactPage() {
       <section className="mx-auto max-w-3xl px-5 py-20 sm:px-8">
         <Reveal><h2 className="font-display text-4xl font-bold">Questions, answered</h2></Reveal>
         <div className="mt-8 divide-y divide-white/10 border-y border-white/10">
-          {FAQ.map((f, i) => {
+          {CONTACT_FAQ.map((f, i) => {
             const isOpen = faq === i;
             return (
               <div key={f.q}>

@@ -8,6 +8,7 @@ import { motion } from "motion/react";
 import { NAV_ITEMS } from "@/data/site-data";
 import { BrandLogo } from "./BrandLogo";
 import { MagneticButton } from "./MagneticButton";
+import { SocialLinks } from "./SocialLinks";
 
 export function Navbar() {
   const [scrolled, setScrolled] = useState(false);
@@ -128,6 +129,8 @@ export function Navbar() {
             </MagneticButton>
           </div>
 
+          <SocialLinks className="hidden xl:flex" />
+
           <button
             type="button"
             onClick={openDrawer}
@@ -202,6 +205,7 @@ export function Navbar() {
               <span>Let&apos;s Talk</span>
               <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
             </Link>
+            <SocialLinks className="mt-5 justify-center" />
             <p className="mt-4 text-center text-xs text-slate-400">
               veltrixstech6@gmail.com
             </p>

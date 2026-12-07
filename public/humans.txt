@@ -1,0 +1,8 @@
+/* TEAM */
+Company: VeltrixsTech
+Site: https://www.veltrixstech.com
+Contact: veltrixstech6@gmail.com
+
+/* SITE */
+Standards: HTML5, CSS3, Schema.org JSON-LD
+Components: Next.js, React, Tailwind CSS, Motion

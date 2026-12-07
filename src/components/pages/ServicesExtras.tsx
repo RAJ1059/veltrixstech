@@ -5,6 +5,7 @@ import { useState } from "react";
 import { AnimatePresence, motion } from "motion/react";
 import { ArrowUpRight, Check, Plus } from "lucide-react";
 import { AnimatedCounter, Reveal } from "../MotionPrimitives";
+import { SERVICES_FAQ } from "@/data/faq";
 
 /* ------------------------------------------------------------------ */
 /* 1. Growth loop: Generate → Engage → Convert (tabbed, with mock UI)  */
@@ -286,12 +287,6 @@ export function ImpactSection() {
 /* 4. FAQ                                                              */
 /* ------------------------------------------------------------------ */
 
-const FAQ = [
-  { q: "What problem do these services solve?", a: "They connect the work that usually sits in separate teams — brand, search, ads, web and automation — into one measurable funnel." },
-  { q: "Do I have to buy everything?", a: "No. Most clients start with the one offer that fixes their worst number, then add more as results come in." },
-  { q: "How fast will we see results?", a: "Paid and automation changes can show movement within weeks; search and content compound over 60–90 days. Results vary by baseline." },
-  { q: "Will we be locked in?", a: "No. Your data, accounts and assets stay yours, and you can pause or change scope any month." },
-];
 
 export function ServicesFaq() {
   const [open, setOpen] = useState<number | null>(0);
@@ -301,7 +296,7 @@ export function ServicesFaq() {
         <h2 className="font-display text-4xl font-bold">Still got questions?</h2>
       </Reveal>
       <div className="mt-8 divide-y divide-white/10 border-y border-white/10">
-        {FAQ.map((f, k) => {
+        {SERVICES_FAQ.map((f, k) => {
           const on = open === k;
           return (
             <div key={f.q}>

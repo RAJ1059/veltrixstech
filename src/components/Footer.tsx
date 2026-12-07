@@ -52,7 +52,7 @@ export function Footer({ onSelectService }: FooterProps) {
             {/* Social Media Links */}
             <div className="mt-6 flex items-center gap-3">
               <a
-                href="https://www.linkedin.com"
+                href="https://www.linkedin.com/company/veltrixstech/"
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label="VeltrixsTech on LinkedIn"
@@ -69,15 +69,27 @@ export function Footer({ onSelectService }: FooterProps) {
                 </svg>
               </a>
               <a
-                href="https://x.com"
+                href="https://www.instagram.com/veltrixs_tech/"
                 target="_blank"
                 rel="noopener noreferrer"
-                aria-label="VeltrixsTech on X"
+                aria-label="VeltrixsTech on Instagram"
                 className="inline-flex min-h-10 min-w-10 items-center justify-center rounded-xl border border-white/12 bg-white/[0.04] text-slate-300 transition-colors hover:border-[#B6FF33]/50 hover:text-[#B6FF33]"
               >
-                <span className="font-mono text-xs font-bold" aria-hidden="true">
-                  X
-                </span>
+                <svg
+                  width="16"
+                  height="16"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  strokeWidth="2"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                  aria-hidden="true"
+                >
+                  <rect x="3" y="3" width="18" height="18" rx="5" />
+                  <circle cx="12" cy="12" r="4" />
+                  <circle cx="17.5" cy="6.5" r="0.6" fill="currentColor" />
+                </svg>
               </a>
               <Link
                 href="/"

@@ -1,5 +1,5 @@
 import { SERVICES } from "@/data/site-data";
-import { CONTACT_EMAIL, CONTACT_PHONE, SITE_DESCRIPTION, SITE_NAME, SITE_URL, TAGLINE } from "@/lib/seo";
+import { CONTACT_EMAIL, CONTACT_PHONE, SITE_DESCRIPTION, SITE_NAME, SITE_URL, SOCIAL_PROFILES, TAGLINE } from "@/lib/seo";
 
 /** Structured data so Google can show the business, services and contact details. */
 export function JsonLd() {
@@ -17,6 +17,8 @@ export function JsonLd() {
         image: `${SITE_URL}/opengraph-image`,
         email: CONTACT_EMAIL,
         telephone: CONTACT_PHONE,
+        sameAs: SOCIAL_PROFILES,
+        areaServed: "Worldwide",
         contactPoint: {
           "@type": "ContactPoint",
           contactType: "sales",
