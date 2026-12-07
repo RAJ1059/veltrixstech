@@ -9,6 +9,7 @@ import { NAV_ITEMS } from "@/data/site-data";
 import { BrandLogo } from "./BrandLogo";
 import { MagneticButton } from "./MagneticButton";
 import { SocialLinks } from "./SocialLinks";
+import { ThemeToggle } from "./ThemeToggle";
 
 const ANNOUNCEMENTS = [
   "Now booking projects for this quarter",
@@ -176,6 +177,7 @@ export function Navbar() {
           </div>
 
           <SocialLinks className="hidden xl:flex" />
+          <ThemeToggle />
 
           <button
             type="button"

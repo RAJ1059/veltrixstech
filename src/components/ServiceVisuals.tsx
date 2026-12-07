@@ -13,7 +13,7 @@ function Frame({ children }: { children: React.ReactNode }) {
   return (
     <div
       aria-hidden="true"
-      className="bg-tech-grid-dark relative h-40 w-full overflow-hidden rounded-xl border border-white/[0.08] bg-[#07090E]/90 [background-size:28px_28px] sm:h-44"
+      className="v-keep-dark bg-tech-grid-dark relative h-40 w-full overflow-hidden rounded-xl border border-white/[0.08] bg-[#07090E]/90 [background-size:28px_28px] sm:h-44"
     >
       <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_center,transparent_30%,#07090E_100%)]" />
       {children}
