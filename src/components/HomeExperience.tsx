@@ -8,7 +8,6 @@ import { useIdleReady } from "@/lib/useIdleReady";
 import { PageEffects } from "./PageEffects";
 import { Navbar } from "./Navbar";
 import { Hero } from "./Hero";
-import { AscentSection } from "./AscentSection";
 import { TrustMarquee } from "./TrustMarquee";
 import { AboutSection } from "./AboutSection";
 import { ServicesSection } from "./ServicesSection";
@@ -39,7 +38,6 @@ export function HomeExperience() {
       <Navbar />
       <main id="main-content" tabIndex={-1} className="flex-1 outline-none">
         <Hero />
-        <AscentSection />
         <TrustMarquee />
         <AboutSection />
         <ServicesSection onSelectService={setSelectedService} />

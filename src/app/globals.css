@@ -237,7 +237,7 @@ dialog.v8-mobile-drawer::backdrop {
   100% { transform: translateX(120%); }
 }
 
-/* ---------- Premium preloader (CSS-only, self-dismissing) ---------- */
+/* ---------- Letter-roll preloader (CSS-only, self-dismissing) ---------- */
 .v8-preloader {
   position: fixed;
   inset: 0;
@@ -246,14 +246,47 @@ dialog.v8-mobile-drawer::backdrop {
   place-items: center;
   background: #07090E;
   pointer-events: none;
-  animation: v8-preloader-out 0.7s cubic-bezier(0.76, 0, 0.24, 1) 1.15s forwards;
+  animation: v8-preloader-out 0.75s cubic-bezier(0.76, 0, 0.24, 1) 2.15s forwards;
 }
 .v8-preloader-inner {
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 1.25rem;
-  animation: v8-preloader-in 0.7s cubic-bezier(0.22, 1, 0.36, 1) both;
+  gap: 1.1rem;
+  padding: 0 1rem;
+}
+.v8-pl-word {
+  display: flex;
+  font-family: var(--font-display), system-ui, sans-serif;
+  font-weight: 800;
+  letter-spacing: -0.04em;
+  line-height: 0.95;
+  font-size: clamp(2.4rem, 11.5vw, 8.5rem);
+}
+.v8-pl-letter {
+  position: relative;
+  display: inline-block;
+  overflow: hidden;
+  padding-bottom: 0.1em;
+}
+.v8-pl-rise {
+  display: block;
+  animation: v8-pl-rise 0.75s cubic-bezier(0.22, 1, 0.36, 1) calc(var(--i) * 0.055s) both;
+}
+.v8-pl-roll {
+  display: block;
+  animation: v8-pl-roll 0.6s cubic-bezier(0.76, 0, 0.24, 1) calc(1.05s + var(--i) * 0.07s) both;
+}
+.v8-pl-a { display: block; color: rgba(244, 246, 250, 0.9); }
+.v8-pl-b { position: absolute; left: 0; top: 100%; display: block; color: #B6FF33; }
+.v8-preloader-tag {
+  font-family: var(--font-mono), monospace;
+  font-size: 0.7rem;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: #94a3b8;
+  text-align: center;
+  animation: v8-preloader-in 0.7s ease 0.5s both;
 }
 .v8-preloader-bar {
   display: block;
@@ -262,10 +295,18 @@ dialog.v8-mobile-drawer::backdrop {
   border-radius: 9999px;
   background: linear-gradient(90deg, #38BDF8, #3B82F6, #B6FF33);
   transform-origin: left;
-  animation: v8-preloader-bar 1.05s cubic-bezier(0.65, 0, 0.35, 1) both;
+  animation: v8-preloader-bar 1.9s cubic-bezier(0.65, 0, 0.35, 1) both;
+}
+@keyframes v8-pl-rise {
+  from { transform: translateY(110%); opacity: 0; }
+  to { transform: translateY(0); opacity: 1; }
+}
+@keyframes v8-pl-roll {
+  from { transform: translateY(0); }
+  to { transform: translateY(-100%); }
 }
 @keyframes v8-preloader-in {
-  from { opacity: 0; transform: translateY(14px); }
+  from { opacity: 0; transform: translateY(10px); }
   to { opacity: 1; transform: translateY(0); }
 }
 @keyframes v8-preloader-bar {
@@ -276,8 +317,9 @@ dialog.v8-mobile-drawer::backdrop {
   to { transform: translateY(-100%); visibility: hidden; }
 }
 @media (prefers-reduced-motion: reduce) {
-  .v8-preloader { animation: v8-preloader-fade 0.3s ease 0.2s forwards; }
-  .v8-preloader-inner, .v8-preloader-bar { animation: none; }
+  .v8-preloader { animation: v8-preloader-fade 0.3s ease 0.4s forwards; }
+  .v8-pl-rise, .v8-pl-roll, .v8-preloader-tag, .v8-preloader-bar { animation: none; }
+  .v8-pl-roll { transform: translateY(-100%); }
 }
 @keyframes v8-preloader-fade {
   to { opacity: 0; visibility: hidden; }
@@ -536,3 +578,58 @@ footer a[aria-label]:not([aria-label*="home"]):hover {
 
 /* gradient text is painted by background-clip: leave room so descenders (g, y, p) are not cut off */
 .p-shimmer-text { padding-bottom: 0.14em; }
+
+/* ---------- Floating cards (work page) ---------- */
+@keyframes p-float-lift {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-14px); }
+}
+@keyframes p-float-drift {
+  0%, 100% { transform: translate(0, 0) rotate(0deg); }
+  33% { transform: translate(7px, -12px) rotate(0.5deg); }
+  66% { transform: translate(-7px, -5px) rotate(-0.5deg); }
+}
+@keyframes p-float-sway {
+  0%, 100% { transform: translateY(0) rotate(-0.45deg); }
+  50% { transform: translateY(-10px) rotate(0.45deg); }
+}
+@keyframes p-chip {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-4px); }
+}
+.p-float-lift { animation: p-float-lift 6.5s ease-in-out infinite; }
+.p-float-drift { animation: p-float-drift 8s ease-in-out infinite; }
+.p-float-sway { animation: p-float-sway 7s ease-in-out infinite; }
+.p-float-lift:hover, .p-float-drift:hover, .p-float-sway:hover { animation-play-state: paused; }
+.p-chip { animation: p-chip 3.4s ease-in-out infinite; }
+@media (prefers-reduced-motion: reduce) {
+  .p-float-lift, .p-float-drift, .p-float-sway, .p-chip { animation: none; }
+}
+
+/* ---------- Work page: orbiting glow border on cards ---------- */
+@property --p-angle {
+  syntax: "<angle>";
+  inherits: false;
+  initial-value: 0deg;
+}
+@keyframes p-angle { to { --p-angle: 360deg; } }
+.p-glow-border::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 20;
+  border-radius: inherit;
+  padding: 1.5px;
+  pointer-events: none;
+  background: conic-gradient(from var(--p-angle), transparent 0 60%, #38BDF8 78%, #B6FF33 92%, transparent 100%);
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
+  opacity: 0;
+  transition: opacity 0.4s ease;
+  animation: p-angle 3.2s linear infinite;
+}
+.p-glow-border:hover::before { opacity: 1; }
+@media (prefers-reduced-motion: reduce) {
+  .p-glow-border::before { animation: none; }
+}

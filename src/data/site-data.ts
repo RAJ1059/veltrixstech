@@ -227,24 +227,55 @@ export interface PortfolioProject {
   description: string;
   image: string;
   imageAlt: string;
-  span: "wide" | "narrow";
+  span: "wide" | "narrow" | "full";
+  /** Live site, when the project is public. */
+  url?: string;
   scope: string[];
   deliverableSummary: string;
 }
 
 export const PORTFOLIO_PROJECTS: PortfolioProject[] = [
   {
-    id: "project-01",
-    industry: "Fintech & SaaS",
-    title: "Project Placeholder 01 — Revenue Experience Platform",
+    id: "sushita-ventures",
+    industry: "Real Estate",
+    title: "Sushita Ventures — Real Estate Consultancy Website",
     description:
-      "End-to-end brand refresh, interactive product storytelling, and conversion-focused web architecture designed to elevate enterprise positioning.",
-    image: "/images/work-fintech.jpg",
-    imageAlt: "Minimalist dark aluminum laptop and translucent fintech interface cards in an architectural studio",
+      "A premium, cinematic website for a Zirakpur-based real estate consultancy covering hospitality, leasing, residential, commercial, industrial and land parcels.",
+    image: "/images/work-sushita.jpg",
+    imageAlt: "Sushita Ventures website hero showing a luxury resort entrance at sunset",
     span: "wide",
-    scope: ["Brand Identity", "Web Engineering", "Performance Media"],
+    url: "https://sushitaventures.com/",
+    scope: ["Web Design", "Web Engineering", "SEO"],
     deliverableSummary:
-      "Showcase placeholder ready for a full case study—covering positioning architecture, design system tokens, interactive product demos, and multi-channel launch assets.",
+      "A brand-led website for Sushita Ventures with a story-driven homepage, service pages for each property category, a Dholera Smart City showcase and enquiry flows built for lead generation.",
+  },
+  {
+    id: "employeeos",
+    industry: "HR Technology & SaaS",
+    title: "EmployeeOS — HR & Workforce Platform",
+    description:
+      "A web platform that gives HR teams one place to manage their workforce, track attendance and leave, and understand people through HR analytics.",
+    image: "/images/work-employeeos.jpg",
+    imageAlt: "EmployeeOS sign-in screen with the headline: the operating system for modern HR teams",
+    span: "narrow",
+    url: "https://employeeos-1.onrender.com/login",
+    scope: ["Product Design", "Web App Engineering", "SaaS"],
+    deliverableSummary:
+      "EmployeeOS is an installable web app with secure work-email and Google sign-in, attendance and leave tracking, and analytics that help HR leaders understand their teams.",
+  },
+  {
+    id: "business-direction",
+    industry: "Digital Marketing",
+    title: "Business Direction — Digital Marketing Agency Website",
+    description:
+      "A conversion-focused agency website for Business Direction, presenting SEO, Google Ads, social media and web development with an animated service orbit and clear strategy-call funnels.",
+    image: "/images/work-bd.jpg",
+    imageAlt: "Business Direction website hero: Turn bold ambition into measurable digital growth, with an orbit of service icons",
+    span: "wide",
+    url: "https://bd-flax-eight.vercel.app/",
+    scope: ["Web Design", "Frontend Engineering", "Lead Generation"],
+    deliverableSummary:
+      "A full marketing website with home, services, portfolio, blog, FAQ and contact pages, partner and platform trust bars, a process timeline and multiple discovery-call calls to action.",
   },
   {
     id: "project-02",
@@ -258,6 +289,19 @@ export const PORTFOLIO_PROJECTS: PortfolioProject[] = [
     scope: ["Creative Direction", "Paid Social", "Lifecycle Automation"],
     deliverableSummary:
       "Showcase placeholder structured for a D2C flagship transformation—highlighting art direction, high-converting product pages, and retention flows.",
+  },
+  {
+    id: "project-01",
+    industry: "Fintech & SaaS",
+    title: "Project Placeholder 01 — Revenue Experience Platform",
+    description:
+      "End-to-end brand refresh, interactive product storytelling, and conversion-focused web architecture designed to elevate enterprise positioning.",
+    image: "/images/work-fintech.jpg",
+    imageAlt: "Minimalist dark aluminum laptop and translucent fintech interface cards in an architectural studio",
+    span: "wide",
+    scope: ["Brand Identity", "Web Engineering", "Performance Media"],
+    deliverableSummary:
+      "Showcase placeholder ready for a full case study—covering positioning architecture, design system tokens, interactive product demos, and multi-channel launch assets.",
   },
   {
     id: "project-03",
@@ -280,7 +324,7 @@ export const PORTFOLIO_PROJECTS: PortfolioProject[] = [
       "Modular design language, social storytelling framework, and responsive digital flagship engineered for cross-market expansion.",
     image: "/images/work-wellness.jpg",
     imageAlt: "Clean sculptural glass and brushed metal brand monolith with soft studio lighting",
-    span: "wide",
+    span: "full",
     scope: ["Design System", "Content Engine", "Digital Experience"],
     deliverableSummary:
       "Showcase placeholder ready for multi-market creative & web case studies—combining visual storytelling with measurable funnel telemetry.",

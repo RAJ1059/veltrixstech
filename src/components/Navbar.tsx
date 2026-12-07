@@ -4,14 +4,43 @@ import React, { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { ArrowUpRight, Menu, X } from "lucide-react";
-import { motion } from "motion/react";
+import { motion, useScroll, useSpring } from "motion/react";
 import { NAV_ITEMS } from "@/data/site-data";
 import { BrandLogo } from "./BrandLogo";
 import { MagneticButton } from "./MagneticButton";
 import { SocialLinks } from "./SocialLinks";
 
+const ANNOUNCEMENTS = [
+  "Now booking projects for this quarter",
+  "Web · Apps · AI · Growth — one team",
+  "Free 30-minute strategy call",
+  "Live work: Sushita Ventures · EmployeeOS · Business Direction",
+  "Engineering innovation. Empowering tomorrow.",
+];
+
+function AnnouncementBar() {
+  const items = [...ANNOUNCEMENTS, ...ANNOUNCEMENTS];
+  return (
+    <div className="relative overflow-hidden border-b border-white/[0.06] bg-[#0B0F17]" role="marquee" aria-label="Announcements">
+      <div className="p-ticker flex items-center py-1.5 hover:[animation-play-state:paused]">
+        {items.map((t, i) => (
+          <span key={i} aria-hidden={i >= ANNOUNCEMENTS.length} className="flex shrink-0 items-center gap-6 pr-6 font-mono text-[11px] uppercase tracking-[0.16em] text-slate-300">
+            <span>{t}</span>
+            <span className="h-1.5 w-1.5 rounded-full bg-[#B6FF33]" />
+          </span>
+        ))}
+      </div>
+      <div className="pointer-events-none absolute inset-y-0 left-0 w-16 bg-gradient-to-r from-[#0B0F17] to-transparent" />
+      <div className="pointer-events-none absolute inset-y-0 right-0 w-16 bg-gradient-to-l from-[#0B0F17] to-transparent" />
+    </div>
+  );
+}
+
 export function Navbar() {
   const [scrolled, setScrolled] = useState(false);
+  const [hovered, setHovered] = useState<string | null>(null);
+  const { scrollYProgress } = useScroll();
+  const progress = useSpring(scrollYProgress, { stiffness: 140, damping: 24, mass: 0.3 });
   const pathname = usePathname();
   const activeHref = pathname === "/" ? "/" : "/" + pathname.split("/")[1];
   const [drawerOpen, setDrawerOpen] = useState(false);
@@ -23,7 +52,8 @@ export function Navbar() {
 
   useEffect(() => {
     const onScroll = () => {
-      setScrolled(window.scrollY > 24);
+      const y = window.scrollY;
+      setScrolled(y > 24);
     };
     onScroll();
     window.addEventListener("scroll", onScroll, { passive: true });
@@ -56,12 +86,14 @@ export function Navbar() {
 
   return (
     <header
-      className={`nav-in sticky top-0 z-50 w-full transition-[background-color,border-color,padding] duration-300 ${
+      className={`nav-in sticky top-0 z-50 w-full transition-[background-color,border-color,padding,box-shadow] duration-300 ${
         scrolled
-          ? "bg-[#07090E]/88 backdrop-blur-xl border-b border-white/10 py-3"
-          : "bg-[#07090E]/70 backdrop-blur-md border-b border-white/[0.06] py-4"
+          ? "bg-[#07090E]/88 backdrop-blur-xl border-b border-white/10 shadow-[0_12px_40px_-12px_rgba(0,0,0,0.7)]"
+          : "bg-[#07090E]/70 backdrop-blur-md border-b border-white/[0.06]"
       }`}
     >
+      <AnnouncementBar />
+
       <Link
         href="#main-content"
         className="visually-hidden focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-[60] focus:rounded-lg focus:bg-[#B6FF33] focus:px-4 focus:py-2.5 focus:text-sm focus:font-semibold focus:text-[#07090E]"
@@ -69,7 +101,13 @@ export function Navbar() {
         Skip to main content
       </Link>
 
-      <div className="mx-auto flex max-w-7xl items-center justify-between gap-4 px-5 sm:px-8">
+      <motion.div
+        aria-hidden="true"
+        style={{ scaleX: progress }}
+        className="pointer-events-none absolute inset-x-0 bottom-[-1px] h-[2px] origin-left bg-gradient-to-r from-[#38BDF8] via-[#B6FF33] to-[#38BDF8] shadow-[0_0_12px_rgba(182,255,51,0.6)]"
+      />
+
+      <div className={`mx-auto flex max-w-7xl items-center justify-between gap-4 px-5 transition-[padding] duration-300 sm:px-8 ${scrolled ? "py-3" : "py-4"}`}>
         <Link
           href="/"
           aria-label="VeltrixsTech home"
@@ -79,7 +117,7 @@ export function Navbar() {
         </Link>
 
         <nav aria-label="Primary" className="hidden lg:flex items-center">
-          <ul className="flex items-center gap-1 rounded-full border border-white/10 bg-[#0E121B]/80 p-1.5">
+          <ul onMouseLeave={() => setHovered(null)} className="flex items-center gap-1 rounded-full border border-white/10 bg-[#0E121B]/80 p-1.5 shadow-[inset_0_1px_0_rgba(255,255,255,0.06)]">
             {NAV_ITEMS.map((item) => {
               const isActive = activeHref === item.href;
               return (
@@ -87,13 +125,21 @@ export function Navbar() {
                   <Link
                     href={item.href}
                     aria-current={isActive ? "location" : undefined}
+                    onMouseEnter={() => setHovered(item.id)}
+                    onFocus={() => setHovered(item.id)}
                     className={`group/nav relative inline-flex items-center px-3.5 py-2 text-sm font-medium rounded-full transition-colors duration-200 ${
-                      isActive
-                        ? "bg-white/10 text-white"
-                        : "text-slate-300 hover:text-white hover:bg-white/[0.05]"
+                      isActive ? "bg-white/10 text-white" : "text-slate-300 hover:text-white"
                     }`}
                   >
-                    <span>{item.label}</span>
+                    {hovered === item.id && !isActive && (
+                      <motion.span
+                        layoutId="nav-hover-pill"
+                        aria-hidden="true"
+                        transition={{ type: "spring", stiffness: 420, damping: 34 }}
+                        className="absolute inset-0 rounded-full bg-white/[0.08]"
+                      />
+                    )}
+                    <span className="relative">{item.label}</span>
                     {isActive && (
                       <motion.span
                         layoutId="nav-active-indicator"

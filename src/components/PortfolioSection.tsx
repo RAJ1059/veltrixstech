@@ -60,11 +60,17 @@ export function PortfolioSection() {
         <div className="mt-12 grid grid-cols-1 gap-6 lg:grid-cols-12">
           {PORTFOLIO_PROJECTS.map((project, idx) => {
             const colSpan =
-              project.span === "wide" ? "lg:col-span-7" : "lg:col-span-5";
+              project.span === "full"
+                ? "lg:col-span-12"
+                : project.span === "wide"
+                  ? "lg:col-span-7"
+                  : "lg:col-span-5";
             const imageAspect =
-              project.span === "wide"
-                ? "aspect-[16/10]"
-                : "aspect-[4/3] lg:aspect-[5/4]";
+              project.span === "full"
+                ? "aspect-[16/10] lg:aspect-[21/8]"
+                : project.span === "wide"
+                  ? "aspect-[16/10]"
+                : "aspect-[16/10]";
 
             return (
               <Reveal
@@ -82,7 +88,7 @@ export function PortfolioSection() {
                         alt={project.imageAlt}
                         fill
                         sizes={
-                          project.span === "wide"
+                          project.span !== "narrow"
                             ? "(max-width: 1024px) 100vw, 58vw"
                             : "(max-width: 1024px) 100vw, 42vw"
                         }
@@ -193,6 +199,17 @@ export function PortfolioSection() {
                   </span>
                 ))}
               </div>
+              {selectedProject.url && (
+                <a
+                  href={selectedProject.url}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex min-h-11 items-center gap-2 rounded-full border border-white/20 px-5 py-2.5 text-sm font-semibold text-white transition-colors hover:border-[#B6FF33] hover:text-[#B6FF33]"
+                >
+                  <span>Visit live site</span>
+                  <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
+                </a>
+              )}
               <a
                 href="/contact"
                 onClick={closeModal}
