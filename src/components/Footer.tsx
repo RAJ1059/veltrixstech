@@ -128,13 +128,13 @@ export function Footer({ onSelectService }: FooterProps) {
             <ul className="mt-4 space-y-2.5 text-sm">
               {SERVICES.map((svc) => (
                 <li key={svc.id}>
-                  <a
+                  <Link
                     href="/services"
                     onClick={() => onSelectService?.(svc.title)}
                     className="inline-block py-0.5 text-slate-400 transition-colors hover:text-[#B6FF33]"
                   >
                     {svc.title}
-                  </a>
+                  </Link>
                 </li>
               ))}
             </ul>
@@ -182,20 +182,12 @@ export function Footer({ onSelectService }: FooterProps) {
         <div className="mt-6 flex flex-col items-start justify-between gap-4 border-t border-white/10 pt-8 text-xs text-slate-500 sm:flex-row sm:items-center">
           <p>© 2026 VeltrixsTech. All rights reserved.</p>
           <div className="flex flex-wrap items-center gap-5">
-            <button
-              type="button"
-              onClick={() => openLegal("privacy")}
-              className="py-1 text-slate-400 transition-colors hover:text-white"
-            >
-              Privacy Policy
-            </button>
-            <button
-              type="button"
-              onClick={() => openLegal("terms")}
-              className="py-1 text-slate-400 transition-colors hover:text-white"
-            >
-              Terms &amp; Conditions
-            </button>
+            <Link href="/industries" className="py-1 text-slate-400 transition-colors hover:text-white">Industries</Link>
+            <Link href="/faq" className="py-1 text-slate-400 transition-colors hover:text-white">FAQ</Link>
+            <Link href="/careers" className="py-1 text-slate-400 transition-colors hover:text-white">Careers</Link>
+            <Link href="/privacy-policy" className="py-1 text-slate-400 transition-colors hover:text-white">Privacy Policy</Link>
+            <Link href="/terms" className="py-1 text-slate-400 transition-colors hover:text-white">Terms &amp; Conditions</Link>
+            <Link href="/sitemap" className="py-1 text-slate-400 transition-colors hover:text-white">Sitemap</Link>
           </div>
         </div>
       </div>

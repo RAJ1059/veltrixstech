@@ -25,15 +25,15 @@ import { MagneticButton } from "./MagneticButton";
 import { SocialLinks } from "./SocialLinks";
 import { ThemeToggle } from "./ThemeToggle";
 
-const SERVICE_MENU: { label: string; icon: LucideIcon }[] = [
-  { label: "Web Development", icon: Code2 },
-  { label: "App Development", icon: Smartphone },
-  { label: "Digital Marketing", icon: LineChart },
-  { label: "SEO Services", icon: Search },
-  { label: "UI/UX Design", icon: Palette },
-  { label: "E-Commerce", icon: ShoppingCart },
-  { label: "SaaS Development", icon: Cloud },
-  { label: "Video Creation", icon: Video },
+const SERVICE_MENU: { label: string; slug: string; icon: LucideIcon }[] = [
+  { label: "Web Development", slug: "web-development", icon: Code2 },
+  { label: "App Development", slug: "app-development", icon: Smartphone },
+  { label: "Digital Marketing", slug: "digital-marketing", icon: LineChart },
+  { label: "SEO Services", slug: "seo-services", icon: Search },
+  { label: "UI/UX Design", slug: "ui-ux-design", icon: Palette },
+  { label: "E-Commerce", slug: "ecommerce", icon: ShoppingCart },
+  { label: "SaaS Development", slug: "saas-development", icon: Cloud },
+  { label: "Video Creation", slug: "video-creation", icon: Video },
 ];
 
 const ANNOUNCEMENTS = [
@@ -187,10 +187,10 @@ export function Navbar() {
                   {item.id === "services" && (
                     <div className="invisible absolute top-full left-1/2 z-50 w-64 -translate-x-1/2 pt-3 opacity-0 transition-all duration-200 group-hover/menu:visible group-hover/menu:opacity-100 group-focus-within/menu:visible group-focus-within/menu:opacity-100">
                       <ul className="rounded-2xl border border-white/10 bg-[#0E121B] p-2 shadow-[0_24px_60px_rgba(0,0,0,0.6)]">
-                        {SERVICE_MENU.map(({ label, icon: Icon }) => (
+                        {SERVICE_MENU.map(({ label, slug, icon: Icon }) => (
                           <li key={label}>
                             <Link
-                              href="/services#roster"
+                              href={`/services/${slug}`}
                               className="flex items-center gap-3 rounded-xl px-3 py-2.5 text-sm font-medium text-slate-200 transition-colors hover:bg-[#B6FF33]/10 hover:text-[#B6FF33] focus-visible:bg-[#B6FF33]/10"
                             >
                               <Icon className="h-4 w-4" aria-hidden="true" />
