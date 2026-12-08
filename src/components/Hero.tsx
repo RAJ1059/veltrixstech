@@ -12,6 +12,7 @@ import {
 } from "lucide-react";
 import { MagneticButton } from "./MagneticButton";
 import { NeuralField } from "./NeuralField";
+import { HeroVideoBg } from "./HeroVideoBg";
 import { SplitWords } from "./TextEffects";
 import { useIdleReady } from "@/lib/useIdleReady";
 
@@ -28,6 +29,7 @@ export function Hero() {
       id="home"
       className="relative overflow-hidden bg-[#07090E] pt-14 pb-20 sm:pt-20 sm:pb-28 lg:pt-24 lg:pb-32"
     >
+      <HeroVideoBg />
       {/* Subtle architectural grid & ambient radial light */}
       <div
         aria-hidden="true"

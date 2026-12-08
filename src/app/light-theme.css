@@ -84,3 +84,4 @@ html[data-theme="light"] .v-keep-dark [class*="text-slate"]{color:#94A3B8}
 html[data-theme="light"] header.nav-in{box-shadow:0 10px 30px -18px rgba(15,23,42,.28)}
 html[data-theme="light"] [class*="bg-clip-text"][class*="from-[#B6FF33]"]{--tw-gradient-from:#3B7A00;--tw-gradient-via:#0F8F66;--tw-gradient-to:#0A78B5}
 html[data-theme="light"] .p-shimmer-text{background-image:linear-gradient(90deg,#0B1220,#3B7A00,#0A78B5,#0B1220);background-size:200% auto}
+html[data-theme="light"] .hero-video{display:none}
