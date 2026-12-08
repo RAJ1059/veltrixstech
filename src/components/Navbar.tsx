@@ -3,13 +3,38 @@
 import React, { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { ArrowUpRight, Menu, X } from "lucide-react";
+import {
+  ArrowUpRight,
+  ChevronDown,
+  Cloud,
+  Code2,
+  LineChart,
+  Menu,
+  Palette,
+  Search,
+  ShoppingCart,
+  Smartphone,
+  Video,
+  X,
+  type LucideIcon,
+} from "lucide-react";
 import { motion, useScroll, useSpring } from "motion/react";
 import { NAV_ITEMS } from "@/data/site-data";
 import { BrandLogo } from "./BrandLogo";
 import { MagneticButton } from "./MagneticButton";
 import { SocialLinks } from "./SocialLinks";
 import { ThemeToggle } from "./ThemeToggle";
+
+const SERVICE_MENU: { label: string; icon: LucideIcon }[] = [
+  { label: "Web Development", icon: Code2 },
+  { label: "App Development", icon: Smartphone },
+  { label: "Digital Marketing", icon: LineChart },
+  { label: "SEO Services", icon: Search },
+  { label: "UI/UX Design", icon: Palette },
+  { label: "E-Commerce", icon: ShoppingCart },
+  { label: "SaaS Development", icon: Cloud },
+  { label: "Video Creation", icon: Video },
+];
 
 const ANNOUNCEMENTS = [
   "Now booking projects for this quarter",
@@ -122,7 +147,7 @@ export function Navbar() {
             {NAV_ITEMS.map((item) => {
               const isActive = activeHref === item.href;
               return (
-                <li key={item.id}>
+                <li key={item.id} className="group/menu relative">
                   <Link
                     href={item.href}
                     aria-current={isActive ? "location" : undefined}
@@ -141,6 +166,9 @@ export function Navbar() {
                       />
                     )}
                     <span className="relative">{item.label}</span>
+                    {item.id === "services" && (
+                      <ChevronDown className="relative ml-1 h-3.5 w-3.5 transition-transform duration-200 group-hover/menu:rotate-180" aria-hidden="true" />
+                    )}
                     {isActive && (
                       <motion.span
                         layoutId="nav-active-indicator"
@@ -156,6 +184,32 @@ export function Navbar() {
                       />
                     )}
                   </Link>
+                  {item.id === "services" && (
+                    <div className="invisible absolute top-full left-1/2 z-50 w-64 -translate-x-1/2 pt-3 opacity-0 transition-all duration-200 group-hover/menu:visible group-hover/menu:opacity-100 group-focus-within/menu:visible group-focus-within/menu:opacity-100">
+                      <ul className="rounded-2xl border border-white/10 bg-[#0E121B] p-2 shadow-[0_24px_60px_rgba(0,0,0,0.6)]">
+                        {SERVICE_MENU.map(({ label, icon: Icon }) => (
+                          <li key={label}>
+                            <Link
+                              href="/services#roster"
+                              className="flex items-center gap-3 rounded-xl px-3 py-2.5 text-sm font-medium text-slate-200 transition-colors hover:bg-[#B6FF33]/10 hover:text-[#B6FF33] focus-visible:bg-[#B6FF33]/10"
+                            >
+                              <Icon className="h-4 w-4" aria-hidden="true" />
+                              {label}
+                            </Link>
+                          </li>
+                        ))}
+                        <li className="mt-1 border-t border-white/10 pt-1">
+                          <Link
+                            href="/services"
+                            className="flex items-center justify-between rounded-xl px-3 py-2.5 text-sm font-semibold text-[#B6FF33] transition-colors hover:bg-white/5"
+                          >
+                            View all services
+                            <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
+                          </Link>
+                        </li>
+                      </ul>
+                    </div>
+                  )}
                 </li>
               );
             })}
