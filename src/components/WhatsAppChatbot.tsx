@@ -2,7 +2,8 @@
 
 import React, { useEffect, useId, useRef, useState } from "react";
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
-import { ArrowUpRight, Send, Sparkles, X } from "lucide-react";
+import Image from "next/image";
+import { ArrowUpRight, CheckCheck, Send, X } from "lucide-react";
 
 const WHATSAPP_DISPLAY = "9516981528";
 const WHATSAPP_E164 = "919516981528";
@@ -195,26 +196,28 @@ export function WhatsAppChatbot() {
                 : { opacity: 0, y: 12, scale: 0.96 }
             }
             transition={{ duration: 0.22, ease: [0.22, 1, 0.36, 1] }}
-            className="mb-4 flex w-[min(92vw,23.5rem)] flex-col overflow-hidden rounded-3xl border border-[#25D366]/35 bg-[#0E121B]/95 text-white shadow-[0_24px_80px_rgba(0,0,0,0.7),0_0_40px_rgba(37,211,102,0.18)] backdrop-blur-xl"
+            className="mb-4 flex w-[min(92vw,23.5rem)] flex-col overflow-hidden rounded-3xl border border-white/10 bg-[#0B141A] text-white shadow-[0_24px_80px_rgba(0,0,0,0.6)]"
           >
-            {/* Chatbot Header */}
-            <div className="flex items-center justify-between gap-3 border-b border-white/10 bg-gradient-to-r from-[#0B1410] via-[#0E121B] to-[#0E121B] px-5 py-4">
+            {/* Chatbot Header (WhatsApp style) */}
+            <div className="flex items-center justify-between gap-3 bg-[#202C33] px-4 py-3">
               <div className="flex items-center gap-3">
-                <div className="relative flex h-10 w-10 items-center justify-center rounded-2xl bg-[#25D366]/20 text-[#25D366] ring-1 ring-[#25D366]/40">
-                  <WhatsAppIcon className="h-5 w-5" />
-                  <span
-                    aria-hidden="true"
-                    className="absolute -top-0.5 -right-0.5 h-2.5 w-2.5 rounded-full bg-[#B6FF33] ring-2 ring-[#0E121B]"
+                <div className="relative h-11 w-11 shrink-0 overflow-hidden rounded-full bg-white ring-1 ring-white/20">
+                  <Image
+                    src="/images/veltrixs-icon.png"
+                    alt="VeltrixsTech logo"
+                    fill
+                    sizes="44px"
+                    className="object-contain p-1.5"
                   />
                 </div>
-                <div>
-                  <p className="flex items-center gap-1.5 font-display text-sm font-bold text-white">
-                    <span>VeltrixsTech Assistant</span>
-                    <Sparkles className="h-3.5 w-3.5 text-[#B6FF33]" aria-hidden="true" />
+                <div className="leading-tight">
+                  <p className="flex items-center gap-1.5 text-[15px] font-semibold text-[#E9EDEF]">
+                    VeltrixsTech
+                    <svg viewBox="0 0 24 24" className="h-4 w-4 text-[#25D366]" fill="currentColor" aria-label="Verified business">
+                      <path d="M12 2l2.4 1.8 3-.2 1 2.8 2.5 1.7-.9 2.9.9 2.9-2.5 1.7-1 2.8-3-.2L12 22l-2.4-1.8-3 .2-1-2.8-2.5-1.7.9-2.9-.9-2.9 2.5-1.7 1-2.8 3 .2L12 2zm-1.2 13.4l5.1-5.1-1.2-1.2-3.9 3.9-1.8-1.8-1.2 1.2 3 3z" />
+                    </svg>
                   </p>
-                  <p className="font-mono text-[11px] text-[#25D366]">
-                    WhatsApp · {WHATSAPP_DISPLAY}
-                  </p>
+                  <p className="text-xs text-[#8696A0]">online · {WHATSAPP_DISPLAY}</p>
                 </div>
               </div>
 
@@ -225,43 +228,54 @@ export function WhatsAppChatbot() {
                   triggerRef.current?.focus();
                 }}
                 aria-label="Close WhatsApp chat"
-                className="inline-flex min-h-9 min-w-9 items-center justify-center rounded-xl border border-white/12 bg-white/[0.04] text-slate-300 transition-colors hover:bg-white/10 hover:text-white"
+                className="inline-flex min-h-9 min-w-9 items-center justify-center rounded-full text-[#AEBAC1] transition-colors hover:bg-white/10 hover:text-white"
               >
-                <X className="h-4 w-4" aria-hidden="true" />
+                <X className="h-5 w-5" aria-hidden="true" />
               </button>
             </div>
 
             {/* Chat Conversation Feed */}
             <div
               aria-live="polite"
-              className="max-h-72 space-y-3 overflow-y-auto bg-[#07090E]/75 p-4"
+              className="whatsapp-wallpaper max-h-72 min-h-48 space-y-2 overflow-y-auto bg-[#0B141A] p-3"
             >
               {messages.map((msg) => (
                 <div
                   key={msg.id}
-                  className={`flex flex-col ${
-                    msg.sender === "user" ? "items-end" : "items-start"
+                  className={`flex ${
+                    msg.sender === "user" ? "justify-end" : "justify-start"
                   }`}
                 >
                   <div
-                    className={`max-w-[85%] rounded-2xl px-3.5 py-2.5 text-xs leading-relaxed sm:text-[13px] ${
+                    className={`relative max-w-[85%] rounded-lg px-2.5 pt-1.5 pb-1 text-[13px] leading-snug text-[#E9EDEF] shadow-sm ${
                       msg.sender === "user"
-                        ? "rounded-br-sm bg-[#2563EB] text-white"
-                        : "rounded-bl-sm border border-white/10 bg-[#141A26] text-slate-100"
+                        ? "rounded-tr-none bg-[#005C4B]"
+                        : "rounded-tl-none bg-[#202C33]"
                     }`}
                   >
+                    <span
+                      aria-hidden="true"
+                      className={`absolute top-0 h-2 w-2 ${
+                        msg.sender === "user"
+                          ? "-right-1.5 bg-[#005C4B] [clip-path:polygon(0_0,100%_0,0_100%)]"
+                          : "-left-1.5 bg-[#202C33] [clip-path:polygon(0_0,100%_0,100%_100%)]"
+                      }`}
+                    />
                     {msg.text}
+                    <span className="ml-3 inline-flex translate-y-1 items-center gap-0.5 float-right text-[10px] text-[#8696A0]">
+                      {msg.time}
+                      {msg.sender === "user" && (
+                        <CheckCheck className="h-3.5 w-3.5 text-[#53BDEB]" aria-hidden="true" />
+                      )}
+                    </span>
                   </div>
-                  <span className="mt-1 px-1 font-mono text-[10px] text-slate-500">
-                    {msg.time}
-                  </span>
                 </div>
               ))}
               <div ref={scrollEndRef} />
             </div>
 
             {/* Quick Reply Chips */}
-            <div className="border-t border-white/[0.08] bg-[#0B0E16] px-4 pt-3 pb-2">
+            <div className="border-t border-white/[0.06] bg-[#111B21] px-4 pt-3 pb-2">
               <p className="font-mono text-[10px] uppercase tracking-wider text-slate-400">
                 Quick Topics
               </p>
@@ -271,7 +285,7 @@ export function WhatsAppChatbot() {
                     key={topic.id}
                     type="button"
                     onClick={() => handleSelectTopic(topic)}
-                    className="rounded-full border border-white/12 bg-white/[0.04] px-3 py-1.5 text-[11px] font-medium text-slate-200 transition-colors hover:border-[#25D366]/60 hover:bg-[#25D366]/15 hover:text-white"
+                    className="rounded-full border border-[#25D366]/40 bg-[#202C33] px-3 py-1.5 text-[11px] font-medium text-[#25D366] transition-colors hover:border-[#25D366]/60 hover:bg-[#25D366]/15 hover:text-white"
                   >
                     {topic.label}
                   </button>
@@ -282,7 +296,7 @@ export function WhatsAppChatbot() {
             {/* Message Input Form */}
             <form
               onSubmit={handleSend}
-              className="flex items-center gap-2 border-t border-white/[0.08] bg-[#0E121B] px-3.5 py-3"
+              className="flex items-center gap-2 bg-[#202C33] px-3 py-2.5"
             >
               <label htmlFor={inputId} className="visually-hidden">
                 Type a message for WhatsApp
@@ -294,19 +308,19 @@ export function WhatsAppChatbot() {
                 value={inputText}
                 onChange={(e) => setInputText(e.target.value)}
                 placeholder="Type your message..."
-                className="min-h-10 flex-1 rounded-xl border border-white/12 bg-[#07090E] px-3.5 py-2 text-base text-white placeholder:text-slate-500 focus:border-[#25D366]"
+                className="min-h-10 flex-1 rounded-full border border-transparent bg-[#2A3942] px-4 py-2 text-base text-[#E9EDEF] placeholder:text-[#8696A0] focus:border-[#25D366]"
               />
               <button
                 type="submit"
                 aria-label="Send message to assistant"
-                className="inline-flex min-h-10 min-w-10 items-center justify-center rounded-xl border border-white/12 bg-white/[0.06] text-white transition-colors hover:border-[#25D366] hover:bg-[#25D366] hover:text-[#07090E]"
+                className="inline-flex min-h-10 min-w-10 items-center justify-center rounded-full bg-[#00A884] text-white transition-colors hover:bg-[#06CF9C]"
               >
                 <Send className="h-4 w-4" aria-hidden="true" />
               </button>
             </form>
 
             {/* Launch Live WhatsApp CTA */}
-            <div className="border-t border-white/[0.08] bg-[#090D14] p-3.5">
+            <div className="bg-[#111B21] p-3">
               <a
                 href={whatsappUrl}
                 target="_blank"

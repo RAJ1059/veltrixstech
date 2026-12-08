@@ -633,3 +633,12 @@ footer a[aria-label]:not([aria-label*="home"]):hover {
 @media (prefers-reduced-motion: reduce) {
   .p-glow-border::before { animation: none; }
 }
+
+/* WhatsApp-style chat wallpaper */
+.whatsapp-wallpaper {
+  background-image:
+    radial-gradient(rgba(255, 255, 255, 0.045) 1.2px, transparent 1.4px),
+    radial-gradient(rgba(255, 255, 255, 0.03) 1px, transparent 1.2px);
+  background-size: 22px 22px, 34px 34px;
+  background-position: 0 0, 11px 11px;
+}
