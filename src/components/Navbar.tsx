@@ -255,7 +255,7 @@ export function Navbar() {
         onClose={() => setDrawerOpen(false)}
         className="v8-mobile-drawer"
       >
-        <div className="flex h-full flex-col justify-between p-6">
+        <div className="flex min-h-full flex-col justify-between p-6">
           <div>
             <div className="flex items-center justify-between border-b border-white/10 pb-5">
               <BrandLogo variant="dark" />
@@ -274,6 +274,41 @@ export function Navbar() {
               <ul className="flex flex-col gap-2">
                 {NAV_ITEMS.map((item, idx) => {
                   const isActive = activeHref === item.href;
+                  if (item.id === "services") {
+                    return (
+                      <li key={item.id}>
+                        <details className="group rounded-xl" open={isActive}>
+                          <summary
+                            className={`flex cursor-pointer list-none items-center justify-between rounded-xl px-4 py-3.5 text-lg font-medium transition-colors ${
+                              isActive ? "bg-white/10 text-white border border-white/15" : "text-slate-300 hover:bg-white/[0.05] hover:text-white"
+                            }`}
+                          >
+                            <span>{item.label}</span>
+                            <ChevronDown className="h-5 w-5 transition-transform group-open:rotate-180" aria-hidden="true" />
+                          </summary>
+                          <ul className="mt-1 ml-3 flex flex-col gap-0.5 border-l border-white/10 pl-3">
+                            {SERVICE_MENU.map(({ label, slug, icon: Icon }) => (
+                              <li key={slug}>
+                                <Link
+                                  href={`/services/${slug}`}
+                                  onClick={closeDrawer}
+                                  className="flex min-h-11 items-center gap-3 rounded-lg px-3 text-base text-slate-300 hover:bg-white/[0.05] hover:text-[#B6FF33]"
+                                >
+                                  <Icon className="h-4 w-4" aria-hidden="true" />
+                                  {label}
+                                </Link>
+                              </li>
+                            ))}
+                            <li>
+                              <Link href="/services" onClick={closeDrawer} className="flex min-h-11 items-center px-3 text-base font-semibold text-[#B6FF33]">
+                                View all services
+                              </Link>
+                            </li>
+                          </ul>
+                        </details>
+                      </li>
+                    );
+                  }
                   return (
                     <li key={item.id}>
                       <Link

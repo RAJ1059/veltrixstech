@@ -127,6 +127,7 @@ dialog.v8-mobile-drawer {
   background: #07090E;
   color: #F4F6FA;
   padding: 0;
+  overflow-y: auto;
 }
 
 dialog.v8-mobile-drawer::backdrop {
