@@ -31,6 +31,14 @@ export const metadata: Metadata = {
   title: { default: SITE_TITLE, template: `%s | ${SITE_NAME}` },
   description: SITE_DESCRIPTION,
   applicationName: SITE_NAME,
+  // Explicit icons with a version query so Chrome drops the old cached favicon.
+  icons: {
+    icon: [
+      { url: "/icon.png?v=2", type: "image/png" },
+      { url: "/favicon.ico?v=2", sizes: "any" },
+    ],
+    apple: "/apple-icon.png?v=2",
+  },
   keywords: [
     "VeltrixsTech",
     "digital marketing agency",
