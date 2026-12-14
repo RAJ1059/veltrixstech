@@ -5,8 +5,8 @@ import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 import Image from "next/image";
 import { ArrowUpRight, CheckCheck, Send, X } from "lucide-react";
 
-const WHATSAPP_DISPLAY = "9516981528";
-const WHATSAPP_E164 = "919516981528";
+const WHATSAPP_DISPLAY = "8770633242";
+const WHATSAPP_E164 = "918770633242";
 
 interface ChatMessage {
   id: string;

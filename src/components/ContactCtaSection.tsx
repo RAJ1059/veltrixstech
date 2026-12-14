@@ -321,10 +321,10 @@ export function ContactCtaSection({
                       Mobile / WhatsApp
                     </p>
                     <a
-                      href="tel:+919516981528"
+                      href="tel:+918770633242"
                       className="font-medium text-white hover:text-[#B6FF33]"
                     >
-                      +91 95169 81528
+                      +91 87706 33242
                     </a>
                   </div>
                 </div>

@@ -31,7 +31,7 @@ export function ContactPage() {
           <div className="mt-10 grid gap-4 sm:grid-cols-3">
             {[
               { i: Mail, t: "hello@veltrixtech.com", h: "mailto:hello@veltrixtech.com" },
-              { i: Phone, t: "+91 95169 81528", h: "tel:+919516981528" },
+              { i: Phone, t: "+91 87706 33242", h: "tel:+918770633242" },
               { i: MapPin, t: "Remote-first, global", h: undefined },
             ].map((c, k) => (
               <Reveal key={c.t} delay={k * 0.08}>

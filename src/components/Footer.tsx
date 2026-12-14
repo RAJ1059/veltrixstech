@@ -157,11 +157,11 @@ export function Footer({ onSelectService }: FooterProps) {
               </li>
               <li>
                 <a
-                  href="tel:+919516981528"
+                  href="tel:+918770633242"
                   className="inline-flex items-center gap-2.5 text-slate-300 transition-colors hover:text-white"
                 >
                   <Phone className="h-4 w-4 text-[#B6FF33]" aria-hidden="true" />
-                  <span>+91 95169 81528</span>
+                  <span>+91 87706 33242</span>
                 </a>
               </li>
             </ul>

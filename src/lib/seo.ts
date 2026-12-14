@@ -6,7 +6,7 @@ export const SITE_TITLE = "VeltrixsTech | Digital Marketing, SEO & Web Agency";
 export const SITE_DESCRIPTION =
   "Digital marketing agency for SEO, performance marketing, social media, web design and AI automation. VeltrixsTech turns attention into measurable growth.";
 export const CONTACT_EMAIL = "veltrixstech6@gmail.com";
-export const CONTACT_PHONE = "+91 95169 81528";
+export const CONTACT_PHONE = "+91 87706 33242";
 
 export const LINKEDIN_URL = "https://www.linkedin.com/company/veltrixstech/";
 export const INSTAGRAM_URL = "https://www.instagram.com/veltrixs_tech/";
