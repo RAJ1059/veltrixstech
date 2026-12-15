@@ -505,8 +505,8 @@ footer a[aria-label]:not([aria-label*="home"]):hover {
   to { opacity: 1; transform: none; }
 }
 @keyframes v8-word-in {
-  from { opacity: 0; transform: translateY(110%); filter: blur(8px); }
-  to { opacity: 1; transform: none; filter: blur(0); }
+  from { opacity: 0; transform: translateY(110%); }
+  to { opacity: 1; transform: none; }
 }
 @media (prefers-reduced-motion: no-preference) {
   .hero-in { animation: v8-hero-in 0.6s cubic-bezier(0.22, 1, 0.36, 1) var(--d, 0s) backwards; }
@@ -642,4 +642,26 @@ footer a[aria-label]:not([aria-label*="home"]):hover {
     radial-gradient(rgba(255, 255, 255, 0.03) 1px, transparent 1.2px);
   background-size: 22px 22px, 34px 34px;
   background-position: 0 0, 11px 11px;
+}
+
+/* Keep decorative surfaces static to avoid continuous painting across the page. */
+.animate-float-slow, .animate-gradient-pan, .whatsapp-glow-ring,
+.p-aurora, .p-aurora-slow, .p-shimmer-text, .fw-roll,
+.p-float-lift, .p-float-drift, .p-float-sway, .p-chip,
+.v8-border-beam::before, .p-glow-border::before {
+  animation: none;
+}
+
+/* Service illustrations remain fully visible without looping SVG/layout work. */
+.sv-draw, .sv-fade, .sv-pulse, .sv-grow, .sv-rise, .sv-spin,
+.sv-ping, .sv-build, .sv-cursor, .sv-morph, .sv-write, .sv-caret, .sv-node {
+  animation: none;
+}
+.sv-draw { stroke-dasharray: none; }
+.sv-write { width: var(--w); }
+
+@media (max-width: 767px) {
+  .p-spin-slow, .p-spin-rev, .p-bob, .p-pulse-ring, .animate-ping-svg {
+    animation: none;
+  }
 }

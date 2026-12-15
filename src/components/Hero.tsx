@@ -11,8 +11,6 @@ import {
   Sparkles,
 } from "lucide-react";
 import { MagneticButton } from "./MagneticButton";
-import { NeuralField } from "./NeuralField";
-import { HeroVideoBg } from "./HeroVideoBg";
 import { SplitWords } from "./TextEffects";
 import { useIdleReady } from "@/lib/useIdleReady";
 
@@ -29,13 +27,11 @@ export function Hero() {
       id="home"
       className="relative overflow-hidden bg-[#07090E] pt-14 pb-20 sm:pt-20 sm:pb-28 lg:pt-24 lg:pb-32"
     >
-      <HeroVideoBg />
       {/* Subtle architectural grid & ambient radial light */}
       <div
         aria-hidden="true"
         className="pointer-events-none absolute inset-0 bg-tech-grid-dark [mask-image:radial-gradient(ellipse_75%_65%_at_50%_20%,#000_60%,transparent_100%)]"
       />
-      <NeuralField className="opacity-70 [mask-image:radial-gradient(ellipse_90%_80%_at_50%_35%,#000_40%,transparent_100%)]" />
       <div
         aria-hidden="true"
         className="animate-float-slow pointer-events-none absolute -top-36 left-1/4 h-[30rem] w-[30rem] rounded-full bg-[#2563EB]/20 blur-[130px]"
@@ -138,7 +134,7 @@ export function Hero() {
           <motion.div
             initial={prefersReduced ? false : { opacity: 0, scale: 0.92 }}
             animate={{ opacity: 1, scale: 1 }}
-            transition={{ duration: 1.2, delay: 0.3, ease: [0.22, 1, 0.36, 1] }}
+            transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
             className="relative lg:col-span-6"
           >
             <div
@@ -156,7 +152,7 @@ export function Hero() {
                   <motion.div
                     initial={{ opacity: 0 }}
                     animate={{ opacity: 1 }}
-                    transition={{ duration: 1.2 }}
+                    transition={{ duration: 0.25 }}
                     className="absolute inset-0"
                   >
                     <HeroScene />
@@ -166,8 +162,6 @@ export function Hero() {
 
               <motion.div
                 aria-hidden="true"
-                animate={prefersReduced ? undefined : { y: [0, -8, 0] }}
-                transition={{ duration: 4.5, repeat: Infinity, ease: "easeInOut" }}
                 className="pointer-events-none absolute top-2 left-0 z-20 hidden items-center gap-2 rounded-xl border border-white/14 bg-[#0E121B]/90 px-3.5 py-2 shadow-2xl sm:flex"
               >
                 <Sparkles className="h-4 w-4 text-[#B6FF33]" />
@@ -178,8 +172,6 @@ export function Hero() {
 
               <motion.div
                 aria-hidden="true"
-                animate={prefersReduced ? undefined : { y: [0, 9, 0] }}
-                transition={{ duration: 5.2, repeat: Infinity, ease: "easeInOut" }}
                 className="pointer-events-none absolute right-0 bottom-6 z-20 hidden items-center gap-3 rounded-xl border border-white/14 bg-[#0E121B]/90 px-4 py-2.5 shadow-2xl sm:flex"
               >
                 <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-[#2563EB]/20 text-[#38BDF8]">

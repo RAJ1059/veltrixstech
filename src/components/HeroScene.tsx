@@ -2,7 +2,7 @@
 
 import React, { useEffect, useRef, useState } from "react";
 import * as THREE from "three";
-import { Canvas, useFrame } from "@react-three/fiber";
+import { Canvas, useFrame, useThree } from "@react-three/fiber";
 import { Environment, Lightformer, RoundedBox, Sparkles } from "@react-three/drei";
 
 const LIME = "#B6FF33";
@@ -220,6 +220,17 @@ function Robot({ still, mouse }: { still: boolean; mouse: MouseRef }) {
   );
 }
 
+/** Request at most 30 frames per second, only while the scene is visible. */
+function RenderSchedule({ active }: { active: boolean }) {
+  const invalidate = useThree((state) => state.invalidate);
+  useEffect(() => {
+    if (!active) return;
+    const timer = window.setInterval(() => invalidate(), 1000 / 30);
+    return () => window.clearInterval(timer);
+  }, [active, invalidate]);
+  return null;
+}
+
 export default function HeroScene() {
   const wrap = useRef<HTMLDivElement>(null);
   const mouse = useRef(new THREE.Vector2(0.2, 0.05));
@@ -231,11 +242,18 @@ export default function HeroScene() {
   useEffect(() => {
     const el = wrap.current;
     if (!el) return;
-    const io = new IntersectionObserver(([e]) => setActive(e.isIntersecting));
+    let inView = true;
+    const syncActive = () => setActive(inView && !document.hidden);
+    const io = new IntersectionObserver(([e]) => {
+      inView = e.isIntersecting;
+      syncActive();
+    });
+    document.addEventListener("visibilitychange", syncActive);
+    syncActive();
     io.observe(el);
     // The robot watches the cursor anywhere on the page.
     const onMove = (e: PointerEvent) => {
-      if (e.pointerType === "touch") return;
+      if (still || small || !inView || document.hidden || e.pointerType === "touch") return;
       const r = el.getBoundingClientRect();
       mouse.current.set(
         THREE.MathUtils.clamp(((e.clientX - r.left) / r.width) * 2 - 1, -1.3, 1.3),
@@ -245,20 +263,22 @@ export default function HeroScene() {
     window.addEventListener("pointermove", onMove, { passive: true });
     return () => {
       io.disconnect();
+      document.removeEventListener("visibilitychange", syncActive);
       window.removeEventListener("pointermove", onMove);
     };
-  }, []);
+  }, [still, small]);
 
   return (
     <div ref={wrap} className="absolute inset-0">
       <Canvas
-        frameloop={active ? (still ? "demand" : "always") : "never"}
-        dpr={small ? [1, 1.5] : [1, 1.75]}
+        frameloop="demand"
+        dpr={1}
         camera={{ position: [0, 0.2, 8.6], fov: 40 }}
-        gl={{ alpha: true, antialias: true, powerPreference: "high-performance" }}
+        gl={{ alpha: true, antialias: true, powerPreference: "low-power" }}
       >
+        <RenderSchedule active={active && !still && !small} />
         {/* Procedural studio lighting: no network HDR. */}
-        <Environment resolution={256} frames={1}>
+        <Environment resolution={128} frames={1}>
           <Lightformer form="rect" intensity={6} color={LIME} position={[-5, 2, 3]} scale={[4, 8, 1]} />
           <Lightformer form="rect" intensity={6} color={CYAN} position={[5, 1, 3]} scale={[4, 8, 1]} />
           <Lightformer form="rect" intensity={5} color="#ffffff" position={[0, 5, 2]} scale={[8, 2, 1]} />
@@ -268,9 +288,9 @@ export default function HeroScene() {
         <pointLight position={[-3.5, 2.5, 3.5]} intensity={45} color={LIME} />
         <pointLight position={[3.5, 0.5, 3.5]} intensity={45} color={CYAN} />
         <pointLight position={[0, 3, -3.5]} intensity={70} color={BLUE} />
-        <Robot still={still} mouse={mouse} />
-        <Sparkles count={small ? 30 : 80} scale={[9, 6, 4]} size={2.4} speed={still ? 0 : 0.35} color={LIME} opacity={0.7} />
-        <Sparkles count={small ? 20 : 50} scale={[8, 5, 4]} size={2} speed={still ? 0 : 0.25} color={CYAN} opacity={0.7} />
+        <Robot still={still || small} mouse={mouse} />
+        <Sparkles count={small ? 0 : 30} scale={[9, 6, 4]} size={2.4} speed={still ? 0 : 0.35} color={LIME} opacity={0.7} />
+        <Sparkles count={small ? 0 : 20} scale={[8, 5, 4]} size={2} speed={still ? 0 : 0.25} color={CYAN} opacity={0.7} />
       </Canvas>
     </div>
   );
