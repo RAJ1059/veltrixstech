@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import React, { useEffect, useRef, useState } from "react";
 import Link from "next/link";
@@ -38,19 +38,27 @@ const SERVICE_MENU: { label: string; slug: string; icon: LucideIcon }[] = [
 
 const ANNOUNCEMENTS = [
   "Now booking projects for this quarter",
-  "Web · Apps · AI · Growth — one team",
+  "Web Â· Apps Â· AI Â· Growth â€” one team",
   "Free 30-minute strategy call",
-  "Live work: Sushita Ventures · EmployeeOS · Business Direction",
+  "Live work: Sushita Ventures Â· EmployeeOS Â· Business Direction",
   "Engineering innovation. Empowering tomorrow.",
 ];
 
 function AnnouncementBar() {
   const items = [...ANNOUNCEMENTS, ...ANNOUNCEMENTS];
   return (
-    <div className="relative overflow-hidden border-b border-white/[0.06] bg-[#0B0F17]" role="marquee" aria-label="Announcements">
+    <div
+      className="relative overflow-hidden border-b border-white/[0.06] bg-[#0B0F17]"
+      role="marquee"
+      aria-label="Announcements"
+    >
       <div className="p-ticker flex items-center py-1.5 hover:[animation-play-state:paused]">
         {items.map((t, i) => (
-          <span key={i} aria-hidden={i >= ANNOUNCEMENTS.length} className="flex shrink-0 items-center gap-6 pr-6 font-mono text-[11px] uppercase tracking-[0.16em] text-slate-300">
+          <span
+            key={i}
+            aria-hidden={i >= ANNOUNCEMENTS.length}
+            className="flex shrink-0 items-center gap-6 pr-6 font-mono text-[11px] uppercase tracking-[0.16em] text-slate-300"
+          >
             <span>{t}</span>
             <span className="h-1.5 w-1.5 rounded-full bg-[#B6FF33]" />
           </span>
@@ -66,14 +74,25 @@ export function Navbar() {
   const [scrolled, setScrolled] = useState(false);
   const [hovered, setHovered] = useState<string | null>(null);
   const { scrollYProgress } = useScroll();
-  const progress = useSpring(scrollYProgress, { stiffness: 140, damping: 24, mass: 0.3 });
+  const progress = useSpring(scrollYProgress, {
+    stiffness: 140,
+    damping: 24,
+    mass: 0.3,
+  });
   const pathname = usePathname();
   const activeHref = pathname === "/" ? "/" : "/" + pathname.split("/")[1];
   const [drawerOpen, setDrawerOpen] = useState(false);
   const dialogRef = useRef<HTMLDialogElement | null>(null);
 
   useEffect(() => {
-    window.scrollTo({ top: 0, left: 0, behavior: "instant" });
+    if (window.location.hash) {
+      const target = document.getElementById(
+        decodeURIComponent(window.location.hash.slice(1)),
+      );
+      if (target) target.scrollIntoView({ behavior: "instant" });
+    } else {
+      window.scrollTo({ top: 0, left: 0, behavior: "instant" });
+    }
   }, [pathname]);
 
   useEffect(() => {
@@ -133,7 +152,9 @@ export function Navbar() {
         className="pointer-events-none absolute inset-x-0 bottom-[-1px] h-[2px] origin-left bg-gradient-to-r from-[#38BDF8] via-[#B6FF33] to-[#38BDF8] shadow-[0_0_12px_rgba(182,255,51,0.6)]"
       />
 
-      <div className={`mx-auto flex max-w-7xl items-center justify-between gap-4 px-5 transition-[padding] duration-300 sm:px-8 ${scrolled ? "py-3" : "py-4"}`}>
+      <div
+        className={`mx-auto flex max-w-7xl items-center justify-between gap-4 px-5 transition-[padding] duration-300 sm:px-8 ${scrolled ? "py-3" : "py-4"}`}
+      >
         <Link
           href="/"
           aria-label="VeltrixsTech home"
@@ -143,7 +164,10 @@ export function Navbar() {
         </Link>
 
         <nav aria-label="Primary" className="hidden lg:flex items-center">
-          <ul onMouseLeave={() => setHovered(null)} className="flex items-center gap-1 rounded-full border border-white/10 bg-[#0E121B]/80 p-1.5 shadow-[inset_0_1px_0_rgba(255,255,255,0.06)]">
+          <ul
+            onMouseLeave={() => setHovered(null)}
+            className="flex items-center gap-1 rounded-full border border-white/10 bg-[#0E121B]/80 p-1.5 shadow-[inset_0_1px_0_rgba(255,255,255,0.06)]"
+          >
             {NAV_ITEMS.map((item) => {
               const isActive = activeHref === item.href;
               return (
@@ -154,26 +178,39 @@ export function Navbar() {
                     onMouseEnter={() => setHovered(item.id)}
                     onFocus={() => setHovered(item.id)}
                     className={`group/nav relative inline-flex items-center px-3.5 py-2 text-sm font-medium rounded-full transition-colors duration-200 ${
-                      isActive ? "bg-white/10 text-white" : "text-slate-300 hover:text-white"
+                      isActive
+                        ? "bg-white/10 text-white"
+                        : "text-slate-300 hover:text-white"
                     }`}
                   >
                     {hovered === item.id && !isActive && (
                       <motion.span
                         layoutId="nav-hover-pill"
                         aria-hidden="true"
-                        transition={{ type: "spring", stiffness: 420, damping: 34 }}
+                        transition={{
+                          type: "spring",
+                          stiffness: 420,
+                          damping: 34,
+                        }}
                         className="absolute inset-0 rounded-full bg-white/[0.08]"
                       />
                     )}
                     <span className="relative">{item.label}</span>
                     {item.id === "services" && (
-                      <ChevronDown className="relative ml-1 h-3.5 w-3.5 transition-transform duration-200 group-hover/menu:rotate-180" aria-hidden="true" />
+                      <ChevronDown
+                        className="relative ml-1 h-3.5 w-3.5 transition-transform duration-200 group-hover/menu:rotate-180"
+                        aria-hidden="true"
+                      />
                     )}
                     {isActive && (
                       <motion.span
                         layoutId="nav-active-indicator"
                         aria-hidden="true"
-                        transition={{ type: "spring", stiffness: 380, damping: 32 }}
+                        transition={{
+                          type: "spring",
+                          stiffness: 380,
+                          damping: 32,
+                        }}
                         className="absolute bottom-1 left-1/2 h-0.5 w-4 -translate-x-1/2 rounded-full bg-[#B6FF33]"
                       />
                     )}
@@ -185,26 +222,30 @@ export function Navbar() {
                     )}
                   </Link>
                   {item.id === "services" && (
-                    <div className="invisible absolute top-full left-1/2 z-50 w-64 -translate-x-1/2 pt-3 opacity-0 transition-all duration-200 group-hover/menu:visible group-hover/menu:opacity-100 group-focus-within/menu:visible group-focus-within/menu:opacity-100">
-                      <ul className="rounded-2xl border border-white/10 bg-[#0E121B] p-2 shadow-[0_24px_60px_rgba(0,0,0,0.6)]">
+                    <div className="invisible absolute top-full left-1/2 z-50 w-[32rem] -translate-x-1/2 pt-3 opacity-0 transition-all duration-200 group-hover/menu:visible group-hover/menu:opacity-100 group-focus-within/menu:visible group-focus-within/menu:opacity-100">
+                      <ul className="grid grid-cols-2 gap-1 rounded-3xl border border-white/10 bg-[#0E121B] p-3 shadow-[0_24px_60px_rgba(0,0,0,0.6)]">
                         {SERVICE_MENU.map(({ label, slug, icon: Icon }) => (
                           <li key={label}>
                             <Link
                               href={`/services/${slug}`}
-                              className="flex items-center gap-3 rounded-xl px-3 py-2.5 text-sm font-medium text-slate-200 transition-colors hover:bg-[#B6FF33]/10 hover:text-[#B6FF33] focus-visible:bg-[#B6FF33]/10"
+                              aria-current={pathname === `/services/${slug}` ? "page" : undefined}
+                              className="flex items-center gap-3 rounded-xl px-3 py-3 text-sm font-medium text-slate-200 aria-[current=page]:bg-[#B6FF33]/10 transition-colors hover:bg-[#B6FF33]/10 hover:text-[#B6FF33] focus-visible:bg-[#B6FF33]/10"
                             >
-                              <Icon className="h-4 w-4" aria-hidden="true" />
+                              <span className="grid size-9 place-items-center rounded-xl border border-white/10 bg-white/[0.04] text-[#B6FF33]"><Icon className="size-[18px]" aria-hidden="true" /></span>
                               {label}
                             </Link>
                           </li>
                         ))}
-                        <li className="mt-1 border-t border-white/10 pt-1">
+                        <li className="col-span-2 mt-1 border-t border-white/10 pt-1">
                           <Link
                             href="/services"
                             className="flex items-center justify-between rounded-xl px-3 py-2.5 text-sm font-semibold text-[#B6FF33] transition-colors hover:bg-white/5"
                           >
                             View all services
-                            <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
+                            <ArrowUpRight
+                              className="h-4 w-4"
+                              aria-hidden="true"
+                            />
                           </Link>
                         </li>
                       </ul>
@@ -280,11 +321,16 @@ export function Navbar() {
                         <details className="group rounded-xl" open={isActive}>
                           <summary
                             className={`flex cursor-pointer list-none items-center justify-between rounded-xl px-4 py-3.5 text-lg font-medium transition-colors ${
-                              isActive ? "bg-white/10 text-white border border-white/15" : "text-slate-300 hover:bg-white/[0.05] hover:text-white"
+                              isActive
+                                ? "bg-white/10 text-white border border-white/15"
+                                : "text-slate-300 hover:bg-white/[0.05] hover:text-white"
                             }`}
                           >
                             <span>{item.label}</span>
-                            <ChevronDown className="h-5 w-5 transition-transform group-open:rotate-180" aria-hidden="true" />
+                            <ChevronDown
+                              className="h-5 w-5 transition-transform group-open:rotate-180"
+                              aria-hidden="true"
+                            />
                           </summary>
                           <ul className="mt-1 ml-3 flex flex-col gap-0.5 border-l border-white/10 pl-3">
                             {SERVICE_MENU.map(({ label, slug, icon: Icon }) => (
@@ -294,13 +340,20 @@ export function Navbar() {
                                   onClick={closeDrawer}
                                   className="flex min-h-11 items-center gap-3 rounded-lg px-3 text-base text-slate-300 hover:bg-white/[0.05] hover:text-[#B6FF33]"
                                 >
-                                  <Icon className="h-4 w-4" aria-hidden="true" />
+                                  <Icon
+                                    className="h-4 w-4"
+                                    aria-hidden="true"
+                                  />
                                   {label}
                                 </Link>
                               </li>
                             ))}
                             <li>
-                              <Link href="/services" onClick={closeDrawer} className="flex min-h-11 items-center px-3 text-base font-semibold text-[#B6FF33]">
+                              <Link
+                                href="/services"
+                                onClick={closeDrawer}
+                                className="flex min-h-11 items-center px-3 text-base font-semibold text-[#B6FF33]"
+                              >
                                 View all services
                               </Link>
                             </li>

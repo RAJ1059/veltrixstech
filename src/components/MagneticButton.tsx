@@ -1,7 +1,12 @@
-"use client";
+﻿"use client";
 
 import React, { useRef } from "react";
-import { motion, useMotionValue, useReducedMotion, useSpring } from "motion/react";
+import {
+  motion,
+  useMotionValue,
+  useReducedMotion,
+  useSpring,
+} from "motion/react";
 
 interface MagneticButtonProps {
   children: React.ReactNode;
@@ -42,11 +47,21 @@ export function MagneticButton({
   };
 
   const content = href ? (
-    <a href={href} onClick={onClick} aria-label={ariaLabel} className={className}>
+    <a
+      href={href}
+      onClick={onClick}
+      aria-label={ariaLabel}
+      className={className}
+    >
       {children}
     </a>
   ) : (
-    <button type={type} onClick={onClick} aria-label={ariaLabel} className={className}>
+    <button
+      type={type}
+      onClick={onClick}
+      aria-label={ariaLabel}
+      className={className}
+    >
       {children}
     </button>
   );
@@ -56,7 +71,10 @@ export function MagneticButton({
       ref={ref}
       onPointerMove={handlePointerMove}
       onPointerLeave={handlePointerLeave}
-      style={prefersReduced ? undefined : { x: springX, y: springY }}
+      style={{
+        x: prefersReduced ? 0 : springX,
+        y: prefersReduced ? 0 : springY,
+      }}
       className="inline-flex"
     >
       {content}

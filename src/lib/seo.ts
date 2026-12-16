@@ -1,3 +1,4 @@
+﻿import { LAB_PROJECTS } from "@/data/work";
 /** Single source of truth for SEO facts (keep in sync with the visible site). */
 export const SITE_URL = "https://www.veltrixstech.com";
 export const SITE_NAME = "VeltrixsTech";
@@ -48,9 +49,9 @@ export const SEO_PAGES: SeoPage[] = [
   },
   {
     path: "/work",
-    title: "Our Work & Case Studies",
+    title: "Work & Product Lab — Interactive AI and Technology Demos",
     description:
-      "Selected VeltrixsTech projects across fintech, commerce, wellness and AI: brand identity, web engineering, performance media and lifecycle automation.",
+      "Explore ten interactive AI, SaaS, commerce, and automation demos, detailed project concepts, and live VeltrixsTech client websites.",
     priority: 0.8,
     changeFrequency: "monthly",
   },
@@ -72,4 +73,15 @@ export const SEO_PAGES: SeoPage[] = [
   },
 ];
 
-export const absoluteUrl = (path: string) => (path === "/" ? SITE_URL : `${SITE_URL}${path}`);
+SEO_PAGES.push(
+  ...LAB_PROJECTS.map((p): SeoPage => ({
+    path: `/work/${p.slug}`,
+    title: `${p.name} — Interactive Demo`,
+    description: `${p.description} Demonstration project with fictional sample data.`,
+    priority: 0.7,
+    changeFrequency: "monthly",
+  })),
+);
+
+export const absoluteUrl = (path: string) =>
+  path === "/" ? SITE_URL : `${SITE_URL}${path}`;

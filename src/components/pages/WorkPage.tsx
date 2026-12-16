@@ -1,276 +1,358 @@
-"use client";
-
-import Image from "next/image";
+﻿"use client";
+import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
-import React, { useMemo, useRef, useState } from "react";
 import {
-  AnimatePresence,
-  motion,
-  useMotionValue,
-  useReducedMotion,
-  useScroll,
-  useSpring,
-  useTransform,
-  type Variants,
-} from "motion/react";
-import { ArrowUpRight } from "lucide-react";
-import { PORTFOLIO_PROJECTS, type PortfolioProject } from "@/data/site-data";
-import { AnimatedCounter, Reveal } from "../MotionPrimitives";
-import { FloatingCard, type FloatVariant } from "./FloatingCard";
+  ArrowDown,
+  ArrowUpRight,
+  Search,
+  Sparkles,
+  Command,
+} from "lucide-react";
+import { motion, useReducedMotion } from "motion/react";
+import { LAB_PROJECTS, CATEGORIES } from "@/data/work";
+import { PORTFOLIO_PROJECTS } from "@/data/site-data";
+import { MagneticButton } from "@/components/MagneticButton";
+import {
+  ProjectFinder,
+  ProjectInquiry,
+} from "@/components/work/ProjectConversion";
+import { ProjectPreview } from "@/components/work/ProjectPreview";
+import Image from "next/image";
 
-const VARIANTS: FloatVariant[] = ["lift", "drift", "sway"];
-
-const curtain: Variants = {
-  hidden: { clipPath: "inset(0 100% 0 0)" },
-  show: { clipPath: "inset(0 0% 0 0)", transition: { duration: 1, ease: [0.76, 0, 0.24, 1] } },
-};
-const settle: Variants = {
-  hidden: { scale: 1.3 },
-  show: { scale: 1, transition: { duration: 1.4, ease: [0.22, 1, 0.36, 1] } },
-};
-
-/** Auto-scrolling strip of project thumbnails under the hero. */
-function ProjectStrip() {
-  const items = [...PORTFOLIO_PROJECTS, ...PORTFOLIO_PROJECTS];
+function LabEffects() {
+  const ref = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    const media = window.matchMedia("(prefers-reduced-motion: reduce)");
+    if (media.matches) return;
+    let dispose = () => {};
+    let cancelled = false;
+    Promise.all([import("lenis"), import("gsap")]).then(
+      ([{ default: Lenis }, { gsap }]) => {
+        if (cancelled) return;
+        const lenis = new Lenis({
+          autoRaf: true,
+          anchors: true,
+          prevent: (node) => Boolean(node.closest(".product-demo")),
+        });
+        const animation = gsap.to(ref.current, {
+          rotation: 360,
+          duration: 90,
+          repeat: -1,
+          ease: "none",
+        });
+        dispose = () => {
+          lenis.destroy();
+          animation.kill();
+        };
+      },
+    );
+    const stop = () => {
+      cancelled = true;
+      dispose();
+    };
+    media.addEventListener("change", stop);
+    return () => {
+      stop();
+      media.removeEventListener("change", stop);
+    };
+  }, []);
   return (
-    <div className="overflow-hidden border-b border-white/10 py-6" aria-hidden="true">
-      <div className="p-ticker flex gap-5">
-        {items.map((p, i) => (
-          <div key={i} className="flex shrink-0 items-center gap-4 rounded-full border border-white/10 bg-white/[0.03] py-2 pl-2 pr-6">
-            <span className="relative h-14 w-24 overflow-hidden rounded-full">
-              <Image src={p.image} alt="" fill sizes="96px" className="object-cover" />
-            </span>
-            <span className="whitespace-nowrap font-display text-lg font-semibold text-slate-200">
-              {p.title.split(" — ")[0]}
-            </span>
-            <span className="h-2 w-2 rounded-full bg-[#B6FF33]" />
-          </div>
-        ))}
-      </div>
+    <div ref={ref} className="lab-orbit" aria-hidden="true">
+      <i />
+      <i />
+      <i />
     </div>
   );
 }
-
-/**
- * Project image: curtain reveal on scroll-in, parallax while scrolling,
- * and a "Visit" bubble that follows the cursor.
- */
-function ProjectMedia({ p, wide }: { p: PortfolioProject; wide: boolean }) {
-  const reduced = useReducedMotion();
-  const ref = useRef<HTMLDivElement>(null);
-  const { scrollYProgress } = useScroll({ target: ref, offset: ["start end", "end start"] });
-  const y = useTransform(scrollYProgress, [0, 1], ["-6%", "6%"]);
-  const mx = useMotionValue(0);
-  const my = useMotionValue(0);
-  const sx = useSpring(mx, { stiffness: 320, damping: 26 });
-  const sy = useSpring(my, { stiffness: 320, damping: 26 });
-  const [near, setNear] = useState(false);
-
-  const onMove = (e: React.PointerEvent<HTMLElement>) => {
-    if (e.pointerType === "touch") return;
-    const r = e.currentTarget.getBoundingClientRect();
-    mx.set(e.clientX - r.left - 40);
-    my.set(e.clientY - r.top - 40);
-    setNear(true);
-  };
-
-  const body = (
-    <>
-      <motion.div variants={reduced ? undefined : settle} className="absolute inset-[-7%]">
-        <motion.div style={reduced ? undefined : { y }} className="relative h-full w-full">
-          <Image
-            src={p.image}
-            alt={p.imageAlt}
-            fill
-            sizes="(min-width:768px) 50vw, 100vw"
-            className="object-cover transition duration-700 group-hover:scale-[1.04]"
-          />
-        </motion.div>
-      </motion.div>
-      <div className="absolute inset-0 bg-gradient-to-t from-[#07090E]/60 via-transparent to-transparent" />
-      <span className="p-chip absolute left-5 top-5 rounded-full bg-black/60 px-3.5 py-1.5 font-mono text-xs backdrop-blur">
-        {p.industry}
-      </span>
-      {/* cursor-following bubble */}
-      <motion.span
-        aria-hidden="true"
-        style={{ x: sx, y: sy }}
-        animate={{ scale: near ? 1 : 0, opacity: near ? 1 : 0 }}
-        transition={{ type: "spring", stiffness: 320, damping: 24 }}
-        className="pointer-events-none absolute left-0 top-0 z-10 hidden h-20 w-20 flex-col items-center justify-center rounded-full bg-[#B6FF33] text-[11px] font-bold uppercase tracking-wide text-[#07090E] shadow-[0_0_40px_rgba(182,255,51,0.5)] md:flex"
-      >
-        Visit
-        <ArrowUpRight className="h-4 w-4" />
-      </motion.span>
-    </>
-  );
-
-  const cls = `relative block overflow-hidden bg-[#07090E] ${
-    wide ? "aspect-[16/10] md:aspect-[21/8]" : "aspect-[16/10]"
-  } ${p.url ? "md:cursor-none" : ""}`;
-
-  return (
-    <motion.div ref={ref} initial="hidden" whileInView="show" viewport={{ once: true, amount: 0.25 }}>
-      <motion.div variants={reduced ? undefined : curtain}>
-        {p.url ? (
-          <a
-            href={p.url}
-            target="_blank"
-            rel="noopener noreferrer"
-            aria-label={`Visit ${p.title} live site`}
-            onPointerMove={onMove}
-            onPointerLeave={() => setNear(false)}
-            className={cls}
-          >
-            {body}
-          </a>
-        ) : (
-          <div className={cls}>{body}</div>
-        )}
-      </motion.div>
-    </motion.div>
-  );
-}
-
 export function WorkPage() {
-  const industries = useMemo(
-    () => ["All", ...Array.from(new Set(PORTFOLIO_PROJECTS.map((p) => p.industry)))],
-    []
+  const [category, setCategory] = useState("All projects");
+  const [query, setQuery] = useState("");
+  const [hero, setHero] = useState(0);
+  const reduced = useReducedMotion();
+  const filtered = LAB_PROJECTS.filter(
+    (p) =>
+      (category === "All projects" || p.categories.includes(category)) &&
+      `${p.name} ${p.description} ${p.industry} ${p.categories.join(" ")} ${p.stack.join(" ")}`
+        .toLowerCase()
+        .includes(query.toLowerCase().trim()),
   );
-  const [active, setActive] = useState("All");
-  const list = PORTFOLIO_PROJECTS.filter((p) => active === "All" || p.industry === active);
-  const live = PORTFOLIO_PROJECTS.filter((p) => p.url).length;
-  const STATS = [
-    { v: PORTFOLIO_PROJECTS.length, l: "Projects shown" },
-    { v: live, l: "Live sites" },
-    { v: industries.length - 1, l: "Industries" },
-  ];
-
+  const featured = LAB_PROJECTS[hero];
   return (
-    <>
-
-      {/* Giant-type hero */}
-      <section className="relative overflow-hidden border-b border-white/10 px-5 pb-14 pt-20 sm:px-8 lg:pt-28">
-        <div className="p-aurora-slow absolute -right-24 -top-24 h-[28rem] w-[28rem] rounded-full bg-[#B6FF33]/15 blur-[120px]" />
-        <div className="p-aurora absolute -left-24 bottom-0 h-72 w-72 rounded-full bg-[#38BDF8]/15 blur-[110px]" />
-        <div className="relative mx-auto max-w-7xl">
-          <p className="font-mono text-xs uppercase tracking-[0.3em] text-[#B6FF33]">/ Selected work</p>
-          <h1 className="mt-4 overflow-hidden font-display text-[clamp(3.5rem,13vw,11rem)] font-extrabold uppercase leading-[0.9] tracking-tighter">
-            <motion.span initial={{ y: "100%" }} animate={{ y: 0 }} transition={{ duration: 0.8, ease: [0.22, 1, 0.36, 1] }} className="block">
-              Proof,
-            </motion.span>
-            <motion.span initial={{ y: "100%" }} animate={{ y: 0 }} transition={{ duration: 0.8, delay: 0.12, ease: [0.22, 1, 0.36, 1] }} className="p-shimmer-text block">
-              not promises.
-            </motion.span>
-          </h1>
-
-          <div className="mt-10 grid max-w-xl grid-cols-3 gap-3">
-            {STATS.map((s, i) => (
-              <Reveal key={s.l} delay={0.3 + i * 0.1}>
-                <div className="rounded-2xl border border-white/10 bg-white/[0.04] px-4 py-4 backdrop-blur">
-                  <p className="font-display text-4xl font-extrabold text-white">
-                    <AnimatedCounter target={s.v} />
-                  </p>
-                  <p className="mt-1 text-xs text-slate-400">{s.l}</p>
-                </div>
-              </Reveal>
-            ))}
+    <div className="work-lab">
+      <section className="lab-hero">
+        <LabEffects />
+        <div className="lab-hero-top">
+          <p className="lab-eyebrow">
+            <span className="status-dot" /> VELTRIXSTECH / THE PRODUCT LAB
+          </p>
+          <span className="lab-edition">IDEAS MADE INTERACTIVE · VOL. 01</span>
+        </div>
+        <div className="lab-hero-grid">
+          <div className="lab-hero-copy">
+            <motion.h1 initial={false} animate={{ opacity: 1 }}>
+              <span>Tomorrow’s</span>
+              <br />
+              possibilities.
+              <br />
+              <em>Built today.</em>
+              <span className="hero-asterisk" aria-hidden="true">
+                ✳
+              </span>
+            </motion.h1>
+            <p>
+              A collection of ambitious ideas, thoughtful design,
+              <br className="desktop-break" /> and technology you can actually
+              try.
+            </p>
+            <div className="lab-hero-actions">
+              <MagneticButton href="#collection" className="lab-button">
+                Explore the work <ArrowDown size={17} />
+              </MagneticButton>
+              <a href="#project-finder" className="lab-text-link">
+                Find your fit <Sparkles size={15} />
+              </a>
+            </div>
+            <div className="lab-hero-note">
+              <span>10</span>
+              <p>
+                Interactive concepts.
+                <br />
+                Endless starting points.
+              </p>
+              <span className="note-divider" />
+              <small>
+                DESIGNED TO INSPIRE.
+                <br />
+                ENGINEERED TO WORK.
+              </small>
+            </div>
           </div>
-
-          <div className="mt-8 flex flex-wrap gap-2" role="group" aria-label="Filter by industry">
-            {industries.map((i) => (
-              <button
-                key={i}
-                type="button"
-                aria-pressed={active === i}
-                onClick={() => setActive(i)}
-                className={`rounded-full border px-5 py-2 text-sm font-medium transition ${
-                  active === i
-                    ? "border-[#B6FF33] bg-[#B6FF33] text-[#07090E] shadow-[0_0_24px_rgba(182,255,51,0.35)]"
-                    : "border-white/15 text-slate-300 hover:border-white/40"
-                }`}
+          <div className="hero-showcase">
+            <div className="showcase-label">
+              <span>
+                <i /> LIVE CONCEPT PREVIEW
+              </span>
+              <span>0{hero + 1} / 03</span>
+            </div>
+            <motion.div
+              key={featured.slug}
+              initial={false}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.4 }}
+            >
+              <Link
+                href={`/work/${featured.slug}#demo`}
+                aria-label={`Explore ${featured.name} live demo`}
               >
-                {i}
-              </button>
-            ))}
+                <ProjectPreview project={featured} />
+              </Link>
+            </motion.div>
+            <div className="showcase-footer">
+              <div>
+                <small>FEATURED EXPERIMENT</small>
+                <Link href={`/work/${featured.slug}`}>
+                  {featured.name} <ArrowUpRight size={19} />
+                </Link>
+              </div>
+              <div
+                className="showcase-dots"
+                aria-label="Choose featured project"
+              >
+                {LAB_PROJECTS.slice(0, 3).map((p, i) => (
+                  <button
+                    key={p.slug}
+                    aria-label={`Preview ${p.name}`}
+                    aria-pressed={hero === i}
+                    onClick={() => setHero(i)}
+                    className={hero === i ? "active" : ""}
+                  />
+                ))}
+              </div>
+            </div>
+            <div className="showcase-floating">
+              <span>
+                <Command size={18} />
+              </span>
+              <div>
+                Beyond the mockup.
+                <small>Real interactions. Real possibilities.</small>
+              </div>
+              <ArrowUpRight size={17} />
+            </div>
           </div>
         </div>
+        <div className="lab-discipline-strip">
+          <span>STRATEGY → DESIGN → ENGINEERING</span>
+          <span>
+            AI SYSTEMS <i /> DIGITAL PRODUCTS <i /> CONNECTED EXPERIENCES
+          </span>
+          <a href="#collection">
+            SCROLL TO EXPLORE <ArrowDown size={13} />
+          </a>
+        </div>
       </section>
-
-      <ProjectStrip />
-
-      {/* Grid */}
-      <section className="mx-auto max-w-7xl px-5 py-16 sm:px-8">
-        <motion.div layout className="grid gap-6 md:grid-cols-2">
-          <AnimatePresence mode="popLayout">
-            {list.map((p, idx) => {
-              const lastOdd = idx === list.length - 1 && list.length % 2 === 1;
-              return (
-                <motion.div
-                  layout
-                  key={p.id}
-                  initial={{ opacity: 0, y: 60, scale: 0.94 }}
-                  whileInView={{ opacity: 1, y: 0, scale: 1 }}
-                  viewport={{ once: true, amount: 0.15 }}
-                  exit={{ opacity: 0, scale: 0.92 }}
-                  transition={{ duration: 0.7, delay: (idx % 2) * 0.12, ease: [0.22, 1, 0.36, 1] }}
-                  className={lastOdd ? "md:col-span-2" : ""}
-                >
-                  <FloatingCard variant={VARIANTS[idx % 3]} delay={-(idx * 1.7)}>
-                    <article className="p-glow-border group relative h-full overflow-hidden rounded-[2rem] border border-white/10 bg-[#0E121B] shadow-[0_30px_60px_-30px_rgba(0,0,0,0.8)] transition-colors duration-300">
-                      <ProjectMedia p={p} wide={lastOdd} />
-                      <div className="relative p-7">
-                        <span
-                          aria-hidden="true"
-                          className="pointer-events-none absolute right-6 top-3 select-none font-display text-7xl font-extrabold text-transparent [-webkit-text-stroke:1px_rgba(255,255,255,0.16)] transition-all duration-500 group-hover:[-webkit-text-stroke:1px_rgba(182,255,51,0.6)]"
-                        >
-                          {String(idx + 1).padStart(2, "0")}
-                        </span>
-                        <h2 className="relative max-w-[85%] font-display text-2xl font-bold">{p.title}</h2>
-                        <p className="mt-3 text-slate-400">{p.description}</p>
-                        {p.url && (
-                          <a
-                            href={p.url}
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            className="group/link mt-5 inline-flex items-center gap-2 text-sm font-semibold text-[#B6FF33]"
-                          >
-                            <span className="bg-gradient-to-r from-[#B6FF33] to-[#B6FF33] bg-[length:0%_2px] bg-bottom bg-no-repeat transition-[background-size] duration-300 group-hover/link:bg-[length:100%_2px]">
-                              Visit live site
-                            </span>
-                            <ArrowUpRight className="h-4 w-4 transition-transform duration-300 group-hover/link:-translate-y-0.5 group-hover/link:translate-x-0.5" aria-hidden="true" />
-                          </a>
-                        )}
-                        <ul className="mt-5 flex flex-wrap gap-2">
-                          {p.scope.map((s, k) => (
-                            <li
-                              key={s}
-                              className="p-chip rounded-full border border-white/12 px-3 py-1 text-xs text-slate-300"
-                              style={{ animationDelay: `${-(k * 0.7 + idx * 0.3)}s` }}
-                            >
-                              {s}
-                            </li>
-                          ))}
-                        </ul>
-                      </div>
-                    </article>
-                  </FloatingCard>
-                </motion.div>
-              );
-            })}
-          </AnimatePresence>
-        </motion.div>
-
-        <Reveal>
-          <div className="relative mt-20 overflow-hidden rounded-[2rem] border border-white/10 bg-gradient-to-r from-[#2563EB]/25 via-transparent to-[#B6FF33]/15 p-10 text-center">
-            <div className="p-spin-slow pointer-events-none absolute -right-16 -top-16 h-56 w-56 rounded-full border border-dashed border-[#B6FF33]/40" />
-            <h2 className="relative font-display text-3xl font-bold sm:text-5xl">Your brand could be next.</h2>
-            <Link href="/contact" className="relative mt-8 inline-flex items-center gap-2 rounded-full bg-[#B6FF33] px-7 py-3.5 font-semibold text-[#07090E] transition hover:bg-[#c8ff61]">
-              Start a project <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
-            </Link>
+      <section id="collection" className="lab-section lab-collection">
+        <div className="lab-section-heading">
+          <div>
+            <p className="lab-eyebrow">01 / SELECTED CONCEPTS</p>
+            <h2>
+              Not just seen.
+              <br />
+              <em>Experienced.</em>
+            </h2>
           </div>
-        </Reveal>
+          <div>
+            <p>
+              Open a product. Try an idea. Find your next advantage.
+              <br />
+              Every project below is an interactive demonstration.
+            </p>
+            <label className="lab-search">
+              <Search size={17} />
+              <input
+                value={query}
+                onChange={(e) => setQuery(e.target.value)}
+                placeholder="Search projects, industries, technology…"
+                aria-label="Search projects"
+              />
+              {query && (
+                <button onClick={() => setQuery("")} aria-label="Clear search">
+                  ×
+                </button>
+              )}
+            </label>
+          </div>
+        </div>
+        <div className="lab-filters" aria-label="Project categories">
+          {CATEGORIES.map((c) => (
+            <button
+              key={c}
+              aria-pressed={category === c}
+              className={category === c ? "active" : ""}
+              onClick={() => setCategory(c)}
+            >
+              {c}
+              {c === "All projects" && <span>10</span>}
+            </button>
+          ))}
+        </div>
+        <div className="collection-count" aria-live="polite">
+          <span>
+            {String(filtered.length).padStart(2, "0")} PROJECTS TO EXPLORE
+          </span>
+          <span>ALL CONCEPTS · NO CLIENT RESULTS CLAIMED</span>
+        </div>
+        <div className="lab-project-grid">
+          {filtered.map((p) => (
+            <motion.article
+              className="lab-project-card"
+              key={p.slug}
+              initial={false}
+              whileInView={
+                reduced ? undefined : { opacity: [0.8, 1], y: [16, 0] }
+              }
+              viewport={{ once: true }}
+              whileHover={reduced ? undefined : { y: -5 }}
+              transition={{ duration: 0.25 }}
+            >
+              <Link
+                className="preview-link"
+                href={`/work/${p.slug}`}
+                aria-label={`View ${p.name} case study`}
+              >
+                <ProjectPreview project={p} />
+                <span className="preview-open">
+                  <ArrowUpRight size={22} />
+                </span>
+              </Link>
+              <div className="project-card-info">
+                <div className="project-card-meta">
+                  <span>{p.categories[0]}</span>
+                  <span>
+                    DEMO PROJECT /{" "}
+                    {String(LAB_PROJECTS.indexOf(p) + 1).padStart(2, "0")}
+                  </span>
+                </div>
+                <h3>
+                  <Link href={`/work/${p.slug}`}>{p.name}</Link>
+                  <span>↗</span>
+                </h3>
+                <p>{p.description}</p>
+                <div className="project-stack">
+                  {p.stack.slice(0, 3).map((s) => (
+                    <span key={s}>{s}</span>
+                  ))}
+                </div>
+                <div className="project-card-links">
+                  <Link href={`/work/${p.slug}`}>
+                    View case study <ArrowUpRight size={14} />
+                  </Link>
+                  <Link href={`/work/${p.slug}#demo`}>
+                    Live demo <span className="status-dot" />
+                  </Link>
+                </div>
+              </div>
+            </motion.article>
+          ))}
+        </div>
+        {!filtered.length && (
+          <div className="lab-empty">
+            <Search size={30} />
+            <h3>No projects found.</h3>
+            <p>Try a broader term or a different category.</p>
+            <button
+              className="lab-button"
+              onClick={() => {
+                setCategory("All projects");
+                setQuery("");
+              }}
+            >
+              Reset filters
+            </button>
+          </div>
+        )}
       </section>
-    </>
+      <ProjectFinder />
+      <section className="lab-section lab-client-work">
+        <div className="lab-section-heading">
+          <div>
+            <p className="lab-eyebrow">02 / OUT IN THE WORLD</p>
+            <h2>
+              From the lab.
+              <br />
+              <em>Into real life.</em>
+            </h2>
+          </div>
+          <p>Explore the existing live websites in our portfolio.</p>
+        </div>
+        <div className="client-work-grid">
+          {PORTFOLIO_PROJECTS.filter((p) => p.url).map((p) => (
+            <a
+              key={p.id}
+              href={p.url}
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              <div className="client-work-image">
+                <Image
+                  src={p.image}
+                  alt={p.imageAlt}
+                  fill
+                  sizes="(max-width: 700px) 100vw, 33vw"
+                />
+              </div>
+              <small>{p.industry}</small>
+              <h3>
+                {p.title.split("—")[0]}
+                <ArrowUpRight size={18} />
+              </h3>
+              <p>{p.description}</p>
+              <span>Visit live website ↗</span>
+            </a>
+          ))}
+        </div>
+      </section>
+      <ProjectInquiry />
+    </div>
   );
 }

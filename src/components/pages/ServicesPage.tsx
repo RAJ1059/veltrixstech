@@ -3,9 +3,10 @@
 import Link from "next/link";
 import React, { useMemo, useState } from "react";
 import { AnimatePresence, motion } from "motion/react";
-import { ArrowDown, ArrowUpRight, Eye, RefreshCcw, ShieldCheck, Unplug } from "lucide-react";
-import { AnimatedCounter, Reveal } from "../MotionPrimitives";
-import { Ticker } from "./Ticker";
+import { ArrowUpRight, Eye, RefreshCcw, ShieldCheck, Unplug } from "lucide-react";
+import { Reveal } from "../MotionPrimitives";
+import { ServiceGallery } from "./ServiceGallery";
+import Image from "next/image";
 import { GrowthLoopSection, ImpactSection, ServicesFaq, StackSection } from "./ServicesExtras";
 
 type Cat = "Strategy & Brand" | "SEO & Content" | "Social & Community" | "Paid Media" | "Web & Product" | "AI Automation" | "Analytics & Ops";
@@ -90,15 +91,10 @@ function spot(e: React.PointerEvent<HTMLElement>) {
   e.currentTarget.style.setProperty("--my", `${e.clientY - r.top}px`);
 }
 
-const STATS = [
-  { v: 24, s: "", l: "Offers", p: "" },
-  { v: 7, s: "", l: "Disciplines", p: "" },
-  { v: 60, s: "s", l: "First response", p: "<" },
-  { v: 12, s: " wk", l: "Avg. to first win", p: "" },
-];
+
 
 const PAINS = [
-  { q: "Leads arrive and go cold.", d: "Nobody replies fast enough.", pick: "Speed to first contact", items: ["Chat Concierge", "Follow-up Flows", "Lead Scorer"], text: "Instant replies and automated follow-up lifted one client's contact rate from 18% to 94%.", live: "Typically live in two weeks" },
+  { q: "Leads arrive and go cold.", d: "Nobody replies fast enough.", pick: "Speed to first contact", items: ["Chat Concierge", "Follow-up Flows", "Lead Scorer"], text: "Route new leads to the right person and schedule reminders for unanswered inquiries.", live: "Typically live in two weeks" },
   { q: "Nobody finds us online.", d: "Great product, invisible in search.", pick: "Own your search results", items: ["Technical Audit", "Intent Mapper", "Authority Content"], text: "Fix the technical base, map real intent, then publish content that earns rankings.", live: "First gains in 60–90 days" },
   { q: "Traffic comes but won't convert.", d: "Visitors bounce before they act.", pick: "Fix the funnel", items: ["Landing Lab", "CRO Sprint", "Website Design"], text: "Test faster pages and clearer offers against your current baseline.", live: "First test live in 10 days" },
   { q: "We're spending and can't say why.", d: "Reports disagree with each other.", pick: "See what really works", items: ["Attribution Model", "Tracking Setup", "Growth Dashboard"], text: "One trusted set of numbers, so budget moves to what drives revenue.", live: "Dashboard live in three weeks" },
@@ -122,54 +118,13 @@ export function ServicesPage() {
 
   return (
     <>
-      {/* 1. Hero */}
-      <section className="relative overflow-hidden border-b border-white/10 px-5 pb-16 pt-20 sm:px-8 lg:pt-28">
-        <div className="p-aurora absolute left-1/2 top-0 h-96 w-[40rem] -translate-x-1/2 rounded-full bg-[#2563EB]/20 blur-[120px]" />
-        <div className="relative mx-auto max-w-7xl">
-          <h1 className="font-display text-[clamp(3rem,9vw,7.5rem)] font-extrabold leading-[0.95] tracking-tighter">
-            <motion.span initial={{ opacity: 0, y: 40 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.7 }} className="block">
-              24 offers.
-            </motion.span>
-            <motion.span initial={{ opacity: 0, y: 40 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.7, delay: 0.12 }} className="p-shimmer-text block">
-              One growth engine.
-            </motion.span>
-          </h1>
-          <motion.p initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 0.35 }} className="mt-8 max-w-2xl text-lg text-slate-300">
-            Strategy, search, social, paid media, web and AI — working from one brief, one dashboard and one number they answer to.
-          </motion.p>
-          <motion.a
-            href="#roster"
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            transition={{ delay: 0.5 }}
-            className="mt-8 inline-flex items-center gap-2 rounded-full bg-[#B6FF33] px-7 py-3.5 font-semibold text-[#07090E] transition hover:bg-[#c8ff61]"
-          >
-            See the roster <ArrowDown className="h-4 w-4" aria-hidden="true" />
-          </motion.a>
-
-          <div className="mt-14 grid grid-cols-2 gap-px overflow-hidden rounded-3xl border border-white/10 bg-white/10 lg:grid-cols-4">
-            {STATS.map((s) => (
-              <div key={s.l} className="bg-[#0A0D14] p-7">
-                <p className="font-display text-4xl font-extrabold sm:text-5xl">
-                  {s.p}
-                  <AnimatedCounter target={s.v} suffix={s.s} />
-                </p>
-                <p className="mt-2 text-sm text-slate-400">{s.l}</p>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      <Ticker words={["PS", "TA", "IM", "SC", "WD", "CB", "FU", "AT", "DB"]} />
-
-      {/* 2. Roster */}
-      <section id="roster" className="mx-auto max-w-7xl px-5 py-20 sm:px-8">
+      <ServiceGallery />
+      <section id="roster" className="scroll-mt-24 mx-auto max-w-7xl px-5 py-20 sm:px-8">
         <Reveal>
-          <h2 className="font-display text-4xl font-bold sm:text-6xl">The roster</h2>
-          <p className="mt-3 text-lg text-slate-300">Pick the part of the funnel you&apos;re fixing.</p>
+          <h2 className="font-display text-4xl font-bold sm:text-6xl">Explore by goal</h2>
+          <p className="mt-3 text-lg text-slate-300">Choose what you want to improve to see the relevant offers.</p>
           <p className="mt-2 text-xs italic text-slate-500">
-            Demo figures shown as typical ranges, measured against each client&apos;s own baseline.
+            Figures illustrate possible goals. Actual results depend on your starting point.
           </p>
         </Reveal>
 
@@ -367,7 +322,9 @@ export function ServicesPage() {
       <ServicesFaq />
 
       {/* 4. Closing CTA */}
-      <section className="px-5 py-24 text-center sm:px-8">
+      <section className="relative isolate overflow-hidden bg-black px-5 py-24 text-center text-[#fafafa] sm:px-8">
+        <Image src="/images/services/studio.jpg" fill sizes="100vw" alt="" className="-z-20 object-cover" />
+        <div className="absolute inset-0 -z-10 bg-black/80" />
         <Reveal>
           <h2 className="mx-auto max-w-3xl font-display text-4xl font-extrabold sm:text-6xl">
             Ready to see VeltrixTech <span className="p-shimmer-text">in action?</span>
